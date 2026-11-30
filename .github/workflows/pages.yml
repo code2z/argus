@@ -1,0 +1,93 @@
+# Static snapshot of the public demo on GitHub Pages (docs/DEPLOY-DEMO.md, "Static snapshot on GitHub Pages").
+# Builds the demo images, runs demo/compose.yml on the runner, signs in as the demo admin, crawls every page into a
+# folder (demo/snapshot.py: no scripts, inert forms, a snapshot strip), checks it, and deploys it to Pages.
+# One-time setup: Settings -> Pages -> Source "GitHub Actions".
+name: Pages snapshot
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 3 * * *"   # nightly: fresh demo data
+  workflow_dispatch:
+    inputs:
+      pages_base:
+        description: "URL base path, e.g. /argus; '/' for a custom domain at the root; empty = the Pages site's own"
+        required: false
+        default: ""
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      pages: read
+    env:
+      SITE: _site   # in the workspace; never committed
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Build the demo images
+        run: docker compose -f demo/compose.yml build
+
+      - name: Start the demo
+        run: docker compose -f demo/compose.yml up -d --no-build --wait --wait-timeout 300
+
+      - name: Snapshot
+        env:
+          PAGES_BASE: ${{ inputs.pages_base != '' && inputs.pages_base || steps.pages.outputs.base_path }}
+          PAGES_CNAME: ${{ vars.PAGES_CNAME }}
+          PAGES_MIN: ${{ vars.PAGES_MIN || '400' }}
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          # the last run's page count sets the floor (80 %); the first run has none
+          curl -fsS --max-time 20 "$PAGES_URL/snapshot.json" -o "$RUNNER_TEMP/previous.json" || rm -f "$RUNNER_TEMP/previous.json"
+          python3 -I demo/snapshot.py http://127.0.0.1:3000 --out "$SITE" --previous "$RUNNER_TEMP/previous.json"
+          du -sh "$SITE"
+
+      - name: Layout sweep on the snapshot
+        env:
+          PAGES_BASE: ${{ inputs.pages_base != '' && inputs.pages_base || steps.pages.outputs.base_path }}
+        run: |
+          base="/$(printf '%s' "$PAGES_BASE" | sed 's#^/*##; s#/*$##')"; [ "$base" = "/" ] && base=""
+          serve="$SITE"
+          if [ -n "$base" ]; then serve="$RUNNER_TEMP/serve"; mkdir -p "$serve$(dirname "$base")"; ln -s "$PWD/$SITE" "$serve$base"; fi
+          (cd "$serve" && python3 -m http.server 8000 --bind 127.0.0.1 >/dev/null 2>&1 &)
+          npm install --prefix "$RUNNER_TEMP/pw" --no-save --no-audit --no-fund playwright-core@1.63.0
+          PLAYWRIGHT_CORE="$RUNNER_TEMP/pw/node_modules/playwright-core/index.js" CHROME=/usr/bin/google-chrome \
+            node demo/layout-sweep.mjs --static "http://127.0.0.1:8000$base"
+
+      - name: Stop the demo
+        if: always()
+        run: docker compose -f demo/compose.yml down -v
+
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+
+  deploy:
+    needs: snapshot
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

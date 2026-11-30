@@ -16,3 +16,6 @@ node_modules/
 
 # a real installation's settings (deploy/compose.yml)
 deploy/argus.env
+
+# the static snapshot of the demo (demo/snapshot.py, .github/workflows/pages.yml)
+/_site/

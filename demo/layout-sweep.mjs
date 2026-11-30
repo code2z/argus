@@ -10,13 +10,20 @@
 //
 //   npm i --no-save playwright-core     (or PLAYWRIGHT_CORE=/path/to/playwright-core)
 //   CHROME=/usr/bin/google-chrome node demo/layout-sweep.mjs https://argus.example   # exit 1 when anything is found
-const base = (process.argv[2] || "http://127.0.0.1:3000").replace(/\/+$/, "");
+//   node demo/layout-sweep.mjs --static http://127.0.0.1:8000/argus   # a snapshot from demo/snapshot.py: no sign-in,
+//                                                                     # no rail pass (the rail is a server-side cookie)
+const isStatic = process.argv.includes("--static");
+const base = (process.argv.filter((a, i) => i > 1 && a !== "--static")[0] || "http://127.0.0.1:3000").replace(/\/+$/, "");
 const pw = await import(process.env.PLAYWRIGHT_CORE || "playwright-core");
 const chromium = pw.chromium ?? pw.default.chromium;
 const browser = await chromium.launch({ executablePath: process.env.CHROME || "/usr/bin/google-chrome", headless: true });
 const extra = ["/account", "/account/2fa", "/admin", "/admin/claude", "/admin/writing-style", "/admin/sources", "/admin/kube", "/admin/users", "/admin/tokens", "/admin/board",
   "/admin/fix", "/admin/backup-targets", "/admin/credentials", "/inventory/view?id=7", "/incidents/view?id=145", "/board/task?id=14"];
 const found = [];
+let checked = 0;
+// the snapshot's folder for an app URL: /inventory/view?id=7 -> /inventory/view/id-7/ (demo/snapshot.py slug())
+const snapPath = (p) => { const [path, q] = p.split("?"); const kv = [...new URLSearchParams(q || "")].sort().map(([k, v]) => `${k}-${v}`);
+  return `${path.replace(/\/$/, "")}/${kv.length ? kv.join("_") + "/" : ""}`; };
 
 function check() {
   const out = [];
@@ -55,22 +62,35 @@ function check() {
   return [...new Set(out)];
 }
 
-for (const rail of [false, true]) {
+for (const rail of isStatic ? [false] : [false, true]) {
   for (const width of rail ? [1440, 1024] : [1440, 1280, 1024, 390]) {
     const ctx = await browser.newContext({ viewport: { width, height: 900 } });
     if (rail) await ctx.addCookies([{ name: "argus_sidebar", value: "on", url: base }]);
     const page = await ctx.newPage();
-    await page.goto(`${base}/login?next=/today`);
-    await Promise.all([page.waitForURL((u) => u.pathname === "/today", { timeout: 30000 }),
-      page.locator('form:has(input[value="demo.admin"]) button').first().click({ timeout: 30000 })]);
-    const nav = await page.evaluate(() => [...new Set([...document.querySelectorAll('[data-slot=sidebar] a[href^="/"]')].map((a) => a.getAttribute("href").split("#")[0]))]);
-    for (const path of [...new Set([...nav, ...extra])]) {
-      try { await page.goto(base + path, { waitUntil: "load", timeout: 30000 }); } catch { found.push(`${path} ${width}${rail ? " rail" : ""}: did not load`); continue; }
+    let paths;
+    if (isStatic) {
+      const prefix = new URL(base).pathname.replace(/\/$/, "");
+      await page.goto(`${base}/today/`);
+      const nav = await page.evaluate(() => [...new Set([...document.querySelectorAll('[data-slot=sidebar] a[href^="/"]')].map((a) => a.getAttribute("href").split("#")[0]))]);
+      paths = [...new Set([...nav.map((h) => h.slice(prefix.length)), ...extra.filter((p) => !p.startsWith("/account")).map(snapPath), "/snapshot-note/", "/404.html"])];
+    } else {
+      await page.goto(`${base}/login?next=/today`);
+      await Promise.all([page.waitForURL((u) => u.pathname === "/today", { timeout: 30000 }),
+        page.locator('form:has(input[value="demo.admin"]) button').first().click({ timeout: 30000 })]);
+      const nav = await page.evaluate(() => [...new Set([...document.querySelectorAll('[data-slot=sidebar] a[href^="/"]')].map((a) => a.getAttribute("href").split("#")[0]))]);
+      paths = [...new Set([...nav, ...extra])];
+    }
+    for (const path of paths) {
+      try {
+        const res = await page.goto(base + path, { waitUntil: "load", timeout: 30000 });
+        if (isStatic && res && res.status() !== 200) { found.push(`${path} ${width}: answered ${res.status()}`); continue; }
+      } catch { found.push(`${path} ${width}${rail ? " rail" : ""}: did not load`); continue; }
+      checked++;
       for (const f of await page.evaluate(check)) found.push(`${path} ${width}${rail ? " rail" : ""}: ${f}`);
     }
     await ctx.close();
   }
 }
 await browser.close();
-console.log(found.length ? found.join("\n") : "layout sweep: 0 findings");
+console.log(found.length ? found.join("\n") : `layout sweep: 0 findings (${checked} page views)`);
 process.exit(found.length ? 1 : 0);
