@@ -16,7 +16,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 // BPTZ is backup_plan.TZ: the site's zone as a fixed offset (no DST).

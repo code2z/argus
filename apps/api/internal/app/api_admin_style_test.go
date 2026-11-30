@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sinaneysi/argus/internal/auth"
-	"github.com/sinaneysi/argus/internal/style"
+	"github.com/code2z/argus/internal/auth"
+	"github.com/code2z/argus/internal/style"
 )
 
 func TestAPIv1WritingStylePolicy(t *testing.T) {

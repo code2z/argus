@@ -6,7 +6,7 @@ import (
 	"io"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/demo"
+	"github.com/code2z/argus/internal/demo"
 )
 
 const demoHelp = `usage: argus demo generate -out DIR [-auth DIR] [-now EPOCH] [-seed N] [-loop] [-every SECONDS]

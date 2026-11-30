@@ -40,7 +40,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/secret"
+	"github.com/code2z/argus/internal/secret"
 
 	_ "modernc.org/sqlite"
 )

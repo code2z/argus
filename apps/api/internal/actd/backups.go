@@ -17,8 +17,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/capability"
-	"github.com/sinaneysi/argus/internal/secret"
+	"github.com/code2z/argus/internal/capability"
+	"github.com/code2z/argus/internal/secret"
 )
 
 // Vault is capability.Backups over the executor volume.

@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 // views_inventory.py: /inventory, /inventory/view, /inventory.csv and the refresh / analyse requests.

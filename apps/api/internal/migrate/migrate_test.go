@@ -10,11 +10,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sinaneysi/argus/internal/auth"
-	"github.com/sinaneysi/argus/internal/board"
-	"github.com/sinaneysi/argus/internal/config"
-	"github.com/sinaneysi/argus/internal/sources/catalogue"
-	"github.com/sinaneysi/argus/internal/sources/discover"
+	"github.com/code2z/argus/internal/auth"
+	"github.com/code2z/argus/internal/board"
+	"github.com/code2z/argus/internal/config"
+	"github.com/code2z/argus/internal/sources/catalogue"
+	"github.com/code2z/argus/internal/sources/discover"
 )
 
 var ctx = context.Background()

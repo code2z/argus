@@ -10,7 +10,7 @@ strict CSP, one Go module with an `argus-web` binary and a multi-call `argus` bi
   (`packages/design`), the public demo (`demo/`), the generic architecture documents and ADRs 0001-0004, 0006-0010
   and 0016, the Argus 2 design set.
 - **Renamed:** the product name to Argus everywhere (identifiers, `ARGUS_*` environment keys, the Go module
-  `github.com/sinaneysi/argus`, the binary `argus-web`, paths `/opt/argus`, `/var/lib/argus`, `/etc/argus`, the
+  `github.com/code2z/argus`, the binary `argus-web`, paths `/opt/argus`, `/var/lib/argus`, `/etc/argus`, the
   system user and unit prefix `argus`). The web app's old `OPS_*` keys (`OPS_DB`, `OPS_STATIC`, ...) became
   `ARGUS_*` keys with the config loader; the old names still work as aliases.
 - **Defaults:** the compiled-in site defaults are neutral examples in every build (`internal/app/site_defaults.go`);

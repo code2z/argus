@@ -8,7 +8,7 @@ package app
 import (
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 // Rejected is a refused save: which form, the input the message is about, the message and the posted entries.

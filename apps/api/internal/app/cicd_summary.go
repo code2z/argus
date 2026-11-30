@@ -3,7 +3,7 @@ package app
 import (
 	"math"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 // cicd_summary.py (the app side; bin/brief.py keeps the Python module): green per environment.

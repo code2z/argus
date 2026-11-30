@@ -14,7 +14,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/secret"
+	"github.com/code2z/argus/internal/secret"
 )
 
 // TokenName is the name the Outline API key is sealed under (ARGUS_ETC_DIR/outline.token).

@@ -5,8 +5,8 @@ package app
 // and the last 4 characters, and only the fields of srcFactsNow reach this answer.
 
 import (
-	"github.com/sinaneysi/argus/internal/needs"
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/needs"
+	"github.com/code2z/argus/internal/py"
 )
 
 func apiSrcRow(t srcType, e srcEntry) map[string]any {

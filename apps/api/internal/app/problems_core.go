@@ -12,7 +12,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 var probStatuses = []string{"new", "investigating", "known_error", "fix_in_progress", "resolved", "closed"}

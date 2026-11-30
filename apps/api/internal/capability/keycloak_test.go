@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/capability"
-	"github.com/sinaneysi/argus/internal/capability/keycloaktest"
+	"github.com/code2z/argus/internal/capability"
+	"github.com/code2z/argus/internal/capability/keycloaktest"
 )
 
 type kcFx struct {

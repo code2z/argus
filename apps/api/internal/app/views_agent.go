@@ -9,9 +9,9 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/approvalkey"
-	"github.com/sinaneysi/argus/internal/capability"
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/approvalkey"
+	"github.com/code2z/argus/internal/capability"
+	"github.com/code2z/argus/internal/py"
 )
 
 var agentState = map[string][2]string{"planning": {"Planning", ""}, "waiting": {"Waiting for answers", "warn"}, "operator": {"Needs the operator", "warn"},

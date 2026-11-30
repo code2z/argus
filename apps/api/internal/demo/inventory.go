@@ -5,7 +5,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 // vmStory is what is wrong with an interesting VM (the rest are healthy). The Python dict literals had duplicate

@@ -6,7 +6,7 @@ package board
 import (
 	"errors"
 
-	"github.com/sinaneysi/argus/internal/lessons"
+	"github.com/code2z/argus/internal/lessons"
 )
 
 func (r *run) lessonOpts() *lessons.Options {

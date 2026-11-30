@@ -8,7 +8,7 @@ package app
 import (
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/auth"
+	"github.com/code2z/argus/internal/auth"
 )
 
 type module struct {

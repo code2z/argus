@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sinaneysi/argus/internal/auth"
+	"github.com/code2z/argus/internal/auth"
 )
 
 var reHTMLTag = regexp.MustCompile(`</?(h1|h2|p|div|a|span|form|html)\b`)

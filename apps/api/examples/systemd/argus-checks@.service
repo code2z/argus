@@ -12,7 +12,7 @@
 #   Environment=ARGUS_ALERTS_TOKEN_FILE=%d/alerts-token
 [Unit]
 Description=Argus collector %i
-Documentation=https://github.com/sinaneysi/argus/blob/main/docs/architecture/CONFIG.md
+Documentation=https://github.com/code2z/argus/blob/main/docs/architecture/CONFIG.md
 After=network-online.target
 Wants=network-online.target
 

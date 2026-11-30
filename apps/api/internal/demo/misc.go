@@ -8,8 +8,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/sinaneysi/argus/internal/migrate"
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/migrate"
+	"github.com/code2z/argus/internal/py"
 	"golang.org/x/crypto/scrypt"
 )
 

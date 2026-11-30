@@ -17,7 +17,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sinaneysi/argus/internal/auth"
+	"github.com/code2z/argus/internal/auth"
 )
 
 const v1CSRF = "c0ffee-c0ffee-c0ffee-c0ffee"

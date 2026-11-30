@@ -21,7 +21,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/migrate"
+	"github.com/code2z/argus/internal/migrate"
 )
 
 type golden struct {

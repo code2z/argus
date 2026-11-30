@@ -12,8 +12,8 @@ import (
 
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/auth"
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/auth"
+	"github.com/code2z/argus/internal/py"
 )
 
 var cvePri = []string{"P1", "P2", "P3", "P4"}

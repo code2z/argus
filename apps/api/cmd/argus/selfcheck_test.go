@@ -9,10 +9,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/config"
-	"github.com/sinaneysi/argus/internal/migrate"
-	"github.com/sinaneysi/argus/internal/selfcheck"
-	"github.com/sinaneysi/argus/internal/worker"
+	"github.com/code2z/argus/internal/config"
+	"github.com/code2z/argus/internal/migrate"
+	"github.com/code2z/argus/internal/selfcheck"
+	"github.com/code2z/argus/internal/worker"
 )
 
 // The worker's selfcheck job in an empty volume: it writes selfcheck.json with the jobs, the volume's disk, the

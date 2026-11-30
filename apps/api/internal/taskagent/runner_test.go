@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/claudegate"
-	"github.com/sinaneysi/argus/internal/model"
-	"github.com/sinaneysi/argus/internal/style"
+	"github.com/code2z/argus/internal/claudegate"
+	"github.com/code2z/argus/internal/model"
+	"github.com/code2z/argus/internal/style"
 )
 
 func setup(t *testing.T, mode string) (Options, string) {

@@ -21,7 +21,7 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/sinaneysi/argus/internal/style"
+	"github.com/code2z/argus/internal/style"
 )
 
 // StyleRequest is the request file's name in the settings input folder.

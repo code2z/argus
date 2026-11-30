@@ -17,12 +17,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/config"
-	"github.com/sinaneysi/argus/internal/credexpiry"
-	"github.com/sinaneysi/argus/internal/notify"
-	"github.com/sinaneysi/argus/internal/secret"
-	"github.com/sinaneysi/argus/internal/sources"
-	"github.com/sinaneysi/argus/internal/worker"
+	"github.com/code2z/argus/internal/config"
+	"github.com/code2z/argus/internal/credexpiry"
+	"github.com/code2z/argus/internal/notify"
+	"github.com/code2z/argus/internal/secret"
+	"github.com/code2z/argus/internal/sources"
+	"github.com/code2z/argus/internal/worker"
 )
 
 // the data-source types whose credential can tell its own state, and the label of each type's credential

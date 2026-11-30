@@ -21,14 +21,14 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/config"
-	"github.com/sinaneysi/argus/internal/marketing/google"
-	"github.com/sinaneysi/argus/internal/marketing/seo"
-	"github.com/sinaneysi/argus/internal/model"
-	"github.com/sinaneysi/argus/internal/needs"
-	"github.com/sinaneysi/argus/internal/notify"
-	"github.com/sinaneysi/argus/internal/sources"
-	"github.com/sinaneysi/argus/internal/worker"
+	"github.com/code2z/argus/internal/config"
+	"github.com/code2z/argus/internal/marketing/google"
+	"github.com/code2z/argus/internal/marketing/seo"
+	"github.com/code2z/argus/internal/model"
+	"github.com/code2z/argus/internal/needs"
+	"github.com/code2z/argus/internal/notify"
+	"github.com/code2z/argus/internal/sources"
+	"github.com/code2z/argus/internal/worker"
 )
 
 // googleClient is the client of the first Google data source.

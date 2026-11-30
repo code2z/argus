@@ -10,8 +10,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/capability"
-	"github.com/sinaneysi/argus/internal/secret"
+	"github.com/code2z/argus/internal/capability"
+	"github.com/code2z/argus/internal/secret"
 )
 
 // Credential is what the status and `argus actd credential list` show of a stored credential: never the value.

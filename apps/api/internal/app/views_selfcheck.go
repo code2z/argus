@@ -5,7 +5,7 @@ import (
 
 	"strconv"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 // views_selfcheck.py: Overview section "Argus health" from bin/selfcheck.py's result.

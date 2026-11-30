@@ -4,7 +4,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 // Claude usage switch (Settings > General > Claude usage). Argus's headless `claude -p` runs share the operator's

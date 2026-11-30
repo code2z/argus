@@ -5,7 +5,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 // Pt is one (ts, value) of a chart; Nil marks a None value (dropped, like the Python filter).

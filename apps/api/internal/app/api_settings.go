@@ -3,7 +3,7 @@ package app
 // What the Settings writes share (ADR-0018): every check stays in the handler; a save it refuses comes back as JSON
 // naming the form and the field, with nothing written.
 
-import "github.com/sinaneysi/argus/internal/py"
+import "github.com/code2z/argus/internal/py"
 
 // settingsPost runs the handler of a write. A secret in the form lives only in this call: a refusal returns the
 // message and the field name, never the posted entries.

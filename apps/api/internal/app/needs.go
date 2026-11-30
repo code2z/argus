@@ -5,9 +5,9 @@ package app
 // tells the frontend the state of every kind and, with ?page=, whether that page is not configured.
 
 import (
-	"github.com/sinaneysi/argus/internal/config"
-	"github.com/sinaneysi/argus/internal/needs"
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/config"
+	"github.com/code2z/argus/internal/needs"
+	"github.com/code2z/argus/internal/py"
 )
 
 // needsDetector builds the detector from the configuration (tests replace it).

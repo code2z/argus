@@ -1,6 +1,6 @@
 package app
 
-import "github.com/sinaneysi/argus/internal/py"
+import "github.com/code2z/argus/internal/py"
 
 // Types shared across the view modules (the contract between the ported groups).
 

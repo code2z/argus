@@ -8,9 +8,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/sinaneysi/argus/internal/config"
-	"github.com/sinaneysi/argus/internal/credexpiry"
-	"github.com/sinaneysi/argus/internal/migrate"
+	"github.com/code2z/argus/internal/config"
+	"github.com/code2z/argus/internal/credexpiry"
+	"github.com/code2z/argus/internal/migrate"
 )
 
 // "Check now" of Settings -> Credentials in an empty volume: the worker consumes the request, writes credentials.json

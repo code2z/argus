@@ -13,11 +13,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/config"
-	"github.com/sinaneysi/argus/internal/kube"
-	"github.com/sinaneysi/argus/internal/sources"
-	"github.com/sinaneysi/argus/internal/sources/catalogue"
-	"github.com/sinaneysi/argus/internal/sources/discover"
+	"github.com/code2z/argus/internal/config"
+	"github.com/code2z/argus/internal/kube"
+	"github.com/code2z/argus/internal/sources"
+	"github.com/code2z/argus/internal/sources/catalogue"
+	"github.com/code2z/argus/internal/sources/discover"
 )
 
 var (

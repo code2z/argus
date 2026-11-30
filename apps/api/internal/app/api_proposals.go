@@ -8,7 +8,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 // proposalFullHref is a link of the old page as its place in Review.

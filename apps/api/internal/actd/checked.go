@@ -10,7 +10,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/sinaneysi/argus/internal/capability"
+	"github.com/code2z/argus/internal/capability"
 )
 
 func (d *Daemon) applyChecked(ctx context.Context, id string, t *task, req Request, base Record,

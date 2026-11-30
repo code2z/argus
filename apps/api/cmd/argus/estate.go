@@ -14,10 +14,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/config"
-	"github.com/sinaneysi/argus/internal/estate"
-	"github.com/sinaneysi/argus/internal/py"
-	"github.com/sinaneysi/argus/internal/sources"
+	"github.com/code2z/argus/internal/config"
+	"github.com/code2z/argus/internal/estate"
+	"github.com/code2z/argus/internal/py"
+	"github.com/code2z/argus/internal/sources"
 )
 
 const estateHelp = `usage: argus estate inventory|vmstate|pulse|capacity|hygiene|all|sites [-file PATH] [-vm ID]

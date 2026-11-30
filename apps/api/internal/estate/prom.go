@@ -26,7 +26,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 // Site is one Prometheus. Name is what the inventory calls its data centre ("dc").

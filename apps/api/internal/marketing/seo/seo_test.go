@@ -18,8 +18,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/marketing/google"
-	"github.com/sinaneysi/argus/internal/migrate"
+	"github.com/code2z/argus/internal/marketing/google"
+	"github.com/code2z/argus/internal/migrate"
 )
 
 // Parity of the rules with the earlier job on synthetic rows (testdata/suggest-in.json -> suggest-golden.json).

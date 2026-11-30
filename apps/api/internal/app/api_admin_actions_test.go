@@ -10,10 +10,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sinaneysi/argus/internal/actd"
-	"github.com/sinaneysi/argus/internal/auth"
-	"github.com/sinaneysi/argus/internal/capability"
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/actd"
+	"github.com/code2z/argus/internal/auth"
+	"github.com/code2z/argus/internal/capability"
+	"github.com/code2z/argus/internal/py"
 )
 
 // ADR-0022 PR 5: the plan view shows a capability step's arguments; a sealed input only by its name, a literal in

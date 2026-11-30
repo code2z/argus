@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 const inventoryHostile = `<script>alert("x")</script>`

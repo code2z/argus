@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sinaneysi/argus/internal/demo"
+	"github.com/code2z/argus/internal/demo"
 )
 
 // Obviously fake material: no real host or credential (Northwind is a neutral example name).

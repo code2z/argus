@@ -5,7 +5,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/sinaneysi/argus/internal/incidents"
+	"github.com/code2z/argus/internal/incidents"
 )
 
 // AlertText is the incident title and severity of an alert band.

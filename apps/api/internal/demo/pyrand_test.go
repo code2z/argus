@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 // Expected values from CPython 3.12: random.Random(seed) then random(), randint(22, 64), uniform(8, 35),

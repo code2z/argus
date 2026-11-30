@@ -9,8 +9,8 @@ package demo
 import (
 	"encoding/json"
 
-	"github.com/sinaneysi/argus/internal/sources/catalogue"
-	"github.com/sinaneysi/argus/internal/sources/discover"
+	"github.com/code2z/argus/internal/sources/catalogue"
+	"github.com/code2z/argus/internal/sources/discover"
 )
 
 func (g *Gen) sourceCatalogue() {

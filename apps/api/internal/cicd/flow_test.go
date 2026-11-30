@@ -15,9 +15,9 @@ import (
 
 	_ "modernc.org/sqlite"
 
-	"github.com/sinaneysi/argus/internal/incidents"
-	"github.com/sinaneysi/argus/internal/migrate"
-	"github.com/sinaneysi/argus/internal/notify"
+	"github.com/code2z/argus/internal/incidents"
+	"github.com/code2z/argus/internal/migrate"
+	"github.com/code2z/argus/internal/notify"
 )
 
 func testDB(t *testing.T) *sql.DB {

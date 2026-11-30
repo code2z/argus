@@ -14,8 +14,8 @@ import (
 
 	_ "modernc.org/sqlite"
 
-	"github.com/sinaneysi/argus/internal/incidents"
-	"github.com/sinaneysi/argus/internal/migrate"
+	"github.com/code2z/argus/internal/incidents"
+	"github.com/code2z/argus/internal/migrate"
 )
 
 // golden: testdata/problems-parity.json, written by the reference job on the same synthetic scenario (the

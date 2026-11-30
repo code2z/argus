@@ -15,8 +15,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/config"
-	"github.com/sinaneysi/argus/internal/outline"
+	"github.com/code2z/argus/internal/config"
+	"github.com/code2z/argus/internal/outline"
 )
 
 const outlineHelp = `usage: argus outline requests|publish [-file PATH]

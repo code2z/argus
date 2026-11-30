@@ -12,11 +12,11 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/actd"
-	"github.com/sinaneysi/argus/internal/approvalkey"
-	"github.com/sinaneysi/argus/internal/auth"
-	"github.com/sinaneysi/argus/internal/capability"
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/actd"
+	"github.com/code2z/argus/internal/approvalkey"
+	"github.com/code2z/argus/internal/auth"
+	"github.com/code2z/argus/internal/capability"
+	"github.com/code2z/argus/internal/py"
 )
 
 // actdHeartbeatOK / actdHeartbeatStale: the heartbeat ages (seconds) of the self-check (selfcheck.go, actd).

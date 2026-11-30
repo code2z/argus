@@ -25,13 +25,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/auth"
-	"github.com/sinaneysi/argus/internal/board"
-	"github.com/sinaneysi/argus/internal/claudetoken"
-	"github.com/sinaneysi/argus/internal/config"
-	"github.com/sinaneysi/argus/internal/migrate"
-	"github.com/sinaneysi/argus/internal/secret"
-	"github.com/sinaneysi/argus/internal/sources"
+	"github.com/code2z/argus/internal/auth"
+	"github.com/code2z/argus/internal/board"
+	"github.com/code2z/argus/internal/claudetoken"
+	"github.com/code2z/argus/internal/config"
+	"github.com/code2z/argus/internal/migrate"
+	"github.com/code2z/argus/internal/secret"
+	"github.com/code2z/argus/internal/sources"
 )
 
 const importHelp = `usage: argus import [-dry-run] [-force] [-settings-only] [-with-googlebot] [-etc DIR] [-env FILE]... [-reports DIR]

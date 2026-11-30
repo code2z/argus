@@ -11,14 +11,14 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/board"
-	"github.com/sinaneysi/argus/internal/capability"
-	"github.com/sinaneysi/argus/internal/collect"
-	"github.com/sinaneysi/argus/internal/config"
-	"github.com/sinaneysi/argus/internal/lessons"
-	"github.com/sinaneysi/argus/internal/model"
-	"github.com/sinaneysi/argus/internal/notify"
-	"github.com/sinaneysi/argus/internal/taskagent"
+	"github.com/code2z/argus/internal/board"
+	"github.com/code2z/argus/internal/capability"
+	"github.com/code2z/argus/internal/collect"
+	"github.com/code2z/argus/internal/config"
+	"github.com/code2z/argus/internal/lessons"
+	"github.com/code2z/argus/internal/model"
+	"github.com/code2z/argus/internal/notify"
+	"github.com/code2z/argus/internal/taskagent"
 )
 
 func cfgFloat(c *config.Config, k string, def float64) float64 {

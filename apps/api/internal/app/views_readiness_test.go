@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 func TestReadinessWindowAndSection(t *testing.T) {

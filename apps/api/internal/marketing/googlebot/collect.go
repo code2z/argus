@@ -16,7 +16,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/migrate"
+	"github.com/code2z/argus/internal/migrate"
 )
 
 var intervals = []int64{60, 300, 600} // allowed bucket widths, seconds

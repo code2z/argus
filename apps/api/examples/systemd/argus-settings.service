@@ -6,7 +6,7 @@
 # mounts; adjust them to your install.
 [Unit]
 Description=Argus Settings -> General: apply the saved settings
-Documentation=https://github.com/sinaneysi/argus/blob/main/apps/api/internal/app/helpdocs/settings.md
+Documentation=https://github.com/code2z/argus/blob/main/apps/api/internal/app/helpdocs/settings.md
 
 [Service]
 Type=oneshot

@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sinaneysi/argus/internal/secret"
+	"github.com/code2z/argus/internal/secret"
 )
 
 func TestOpsTypes(t *testing.T) {

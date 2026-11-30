@@ -13,11 +13,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/collect"
-	"github.com/sinaneysi/argus/internal/config"
-	"github.com/sinaneysi/argus/internal/notify"
-	"github.com/sinaneysi/argus/internal/secret"
-	"github.com/sinaneysi/argus/internal/sources"
+	"github.com/code2z/argus/internal/collect"
+	"github.com/code2z/argus/internal/config"
+	"github.com/code2z/argus/internal/notify"
+	"github.com/code2z/argus/internal/secret"
+	"github.com/code2z/argus/internal/sources"
 )
 
 const notifyHelp = `usage: argus notify [-json] <source>                 send stdin as a notice

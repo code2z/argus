@@ -9,10 +9,10 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/claudegate"
-	"github.com/sinaneysi/argus/internal/claudetoken"
-	"github.com/sinaneysi/argus/internal/config"
-	"github.com/sinaneysi/argus/internal/secret"
+	"github.com/code2z/argus/internal/claudegate"
+	"github.com/code2z/argus/internal/claudetoken"
+	"github.com/code2z/argus/internal/config"
+	"github.com/code2z/argus/internal/secret"
 )
 
 const secretsHelp = `usage: argus secrets apply-claude|apply-kube|install-kubectl|rekey|new-key [-file PATH]

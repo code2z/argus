@@ -10,10 +10,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/claudegate"
-	"github.com/sinaneysi/argus/internal/migrate"
-	"github.com/sinaneysi/argus/internal/model"
-	"github.com/sinaneysi/argus/internal/style"
+	"github.com/code2z/argus/internal/claudegate"
+	"github.com/code2z/argus/internal/migrate"
+	"github.com/code2z/argus/internal/model"
+	"github.com/code2z/argus/internal/style"
 )
 
 type runGolden struct {

@@ -11,7 +11,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 // claudeFacts is everything the status block is decided from (gathered by claudeFactsNow, built by hand in tests).

@@ -9,7 +9,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 // lessonFullHref is a link of the old page as its place in Review. Review's own "kind" names the list, so the lessons'
