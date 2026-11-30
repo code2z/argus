@@ -174,7 +174,7 @@ func TestPackageSchemasCovered(t *testing.T) {
 	cases := map[string][]string{
 		Ops:   {catalogue.Schema, discover.Schema},
 		Board: {board.Schema},
-		Auth:  {auth.SCHEMA, auth.MFA_SCHEMA},
+		Auth:  {auth.SCHEMA, auth.MFA_SCHEMA, auth.API_TOKENS_SCHEMA},
 	}
 	for db, scripts := range cases {
 		p := filepath.Join(t.TempDir(), db+".db")

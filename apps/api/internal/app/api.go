@@ -11,7 +11,13 @@ package app
 //	403 {"error": "csrf token missing or wrong"}            POST without a valid token (below)
 //	403 {"error": "two-factor authentication required", "mfa": "enrol"|"stepup"}   POST_ROUTES policy (mfa_views.go)
 //	403 {"error": "admins only"}, 400 {"error": ...}, 404, 405, 413
+//	401 {"error": "invalid token"}                          Authorization: Bearer with an unknown, expired, revoked token,
+//	                                                         a client outside its networks, or its owner disabled
+//	403 {"error": "api tokens are read-only"}               a bearer token on any POST, account, 2FA or sign-in route
 //
+// API tokens (Settings -> API tokens, argus tokens): "Authorization: Bearer argus_pat_..." on a GET route acts as a
+// session with the token's role (user "token:<name>"); writes, the account and every page refuse it (internal/auth
+// apitokens.go).
 // CSRF: X-CSRF-Token (or a "csrf" field) equal to the argus_csrf cookie (double submit; GET /api/v1/csrf sets it, the
 // frontend's middleware too) or to the session's own token (GET /api/v1/session). A POST body is JSON
 // (Content-Type application/json) or a form, at most 8 KB.
@@ -114,6 +120,7 @@ var apiGETs = map[string]apiGetFn{
 	"/api/v1/proposals":                  apiProposalsJSON,
 	"/api/v1/admin":                      apiAdminJSON,
 	"/api/v1/admin/users":                apiUsersJSON,
+	"/api/v1/admin/tokens":               apiAdminTokensJSON,
 	"/api/v1/admin/board":                apiAdminBoardJSON,
 	"/api/v1/admin/claude":               apiAdminClaudeJSON,
 	"/api/v1/admin/kube":                 apiAdminKubeJSON,
@@ -205,6 +212,13 @@ func enrolFirst(user, next string) string {
 
 // apiSession is the session, or nil after a JSON 401/403.
 func (h *reqCtx) apiSession() *Session {
+	if tok, ok := h.bearer(); ok { // an API token: GET only, no password-change or 2FA gate (it has neither)
+		if tokenRefused(h.url.Path) {
+			h.apiFail(errTokenReadOnly)
+			return nil
+		}
+		return h.tokenSession(tok)
+	}
 	sess := auth.GetSession(h.token())
 	h.c.Sess = sess
 	if sess == nil {
@@ -225,7 +239,18 @@ func (h *reqCtx) apiSession() *Session {
 	return sess
 }
 
+// tokenRefused: the GET routes an API token never reaches: the account, 2FA and sign-in routes, /me and the CSRF
+// cookie (every apiOpenGETs route but health, which needs no session; a test keeps the two lists together).
+func tokenRefused(path string) bool {
+	return path == "/api/v1/csrf" || path == "/api/v1/me" || path == "/api/v1/account" || strings.HasPrefix(path, "/api/v1/account/") ||
+		strings.HasPrefix(path, "/api/v1/auth/")
+}
+
 func (h *reqCtx) apiGET(path string) {
+	if _, tok := h.bearer(); tok && tokenRefused(path) {
+		h.apiFail(errTokenReadOnly)
+		return
+	}
 	if fn, ok := apiOpenGETs[path]; ok {
 		fn(h)
 		return
@@ -278,6 +303,7 @@ func apiIsPost(path string) bool {
 		"/api/v1/admin/board", "/api/v1/admin/jira-hosts", "/api/v1/admin/jira-shared", "/api/v1/admin/agent", "/api/v1/admin/agent/fixer-move",
 		"/api/v1/admin/claude-token", "/api/v1/admin/claude-egress", "/api/v1/admin/kube", "/api/v1/admin/sources",
 		"/api/v1/admin/backup-targets", "/api/v1/admin/outline", "/api/v1/admin/gitlab-issues", "/api/v1/admin/writing-style",
+		"/api/v1/admin/tokens", "/api/v1/admin/tokens/revoke",
 		"/api/v1/account", "/api/v1/account/jira", "/api/v1/account/matrix", "/api/v1/account/sessions",
 		"/api/v1/account/2fa/begin", "/api/v1/account/2fa/confirm", "/api/v1/account/2fa/disable", "/api/v1/account/2fa/recovery":
 		return true
@@ -402,6 +428,8 @@ func (h *reqCtx) apiPOST(path string) {
 		v, e = h.adminPost(path, body, sess)
 	case "/api/v1/admin/board", "/api/v1/admin/jira-hosts", "/api/v1/admin/jira-shared", "/api/v1/admin/agent", "/api/v1/admin/agent/fixer-move":
 		v, e = h.settingsPost(strings.TrimPrefix(path, "/api/v1"), "/admin/board", body, sess, func(c *Ctx, route string, form py.QS) (int, string) { return BoardPost(c, route, form, sess) })
+	case "/api/v1/admin/tokens", "/api/v1/admin/tokens/revoke":
+		v, e = h.tokensPost(path, body, sess)
 	case "/api/v1/admin/sources":
 		v, e = h.settingsPost("/admin/sources", "/admin/sources", body, sess, func(c *Ctx, _ string, form py.QS) (int, string) { return SourcesPost(c, form, sess) })
 	case "/api/v1/admin/backup-targets":
