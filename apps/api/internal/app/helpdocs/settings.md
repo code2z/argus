@@ -181,6 +181,27 @@ proxy, edit, apply, delete, scale, rollout, drain, cordon or `--raw`.
   from Matrix.
 - Keycloak users get their role from Keycloak (client role `admin` or `viewer`).
 
+## API tokens {#api-tokens}
+
+**Where:** Settings → [API tokens](/admin/tokens). Admins only; making and revoking a token needs a recent 2FA step.
+
+A token lets a script or an agent read the JSON API without single sign-on or 2FA. It can only read: every write, the
+account and sign-in routes and the web pages refuse it, whatever its role.
+
+- **Make a token:** a name (a–z, 0–9, dash), the role (viewer or admin), the lifetime (1–365 days, default 90) and,
+  optionally, the networks it may come from (addresses or CIDRs). The token is shown **once**: copy it into your secret
+  store. Argus keeps only a hash and the first 8 characters, to name it.
+- **Use it:** send `Authorization: Bearer argus_pat_…` on GET requests to `/api/v1/…`, for example
+  `curl -H "Authorization: Bearer $ARGUS_TOKEN" https://<argus>/api/v1/status`. A wrong, expired or revoked token gets
+  401 `invalid token`; a write gets 403 `api tokens are read-only`.
+- **It stops** when it expires, when you revoke it, when the client is outside its networks, or when the admin who
+  made it is disabled or deleted. An admin token whose owner is now a viewer reads as a viewer.
+- **The list** shows the name, prefix, role, state, expiry, last use (time and address, updated at most once a
+  minute) and networks; never the token. **Revoke…** ends a token at once. Making, revoking and refused uses are in the
+  security events on Users and access.
+- **On the host:** `argus tokens create -name N -role viewer -days 90 [-cidr …]`, `argus tokens list`,
+  `argus tokens revoke -name N` (run it as the user that owns the auth database).
+
 ## Jira sync {#jira}
 
 **Where:** Settings → [Jira sync](/admin/board). See [Task board](/help/delivery#board-admin) for the fields.
