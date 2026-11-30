@@ -12,6 +12,7 @@ const DEMO_WORDS = "Disabled in the demo: nothing was sent and nothing changed."
 type Answer = { ok?: boolean; message?: string; kind?: string; field?: string };
 export type GeneralState = { error: string; kind: "fail" | "info"; field: string; values: Record<string, string> };
 export type UsersState = { text: string; kind: "ok" | "fail" | "info" };
+export type TokensState = { text: string; kind: "ok" | "fail" | "info"; token?: string; name?: string; values?: Record<string, string> };
 
 function values(fd: FormData): Record<string, string> {
   const out: Record<string, string> = {};
@@ -69,4 +70,19 @@ export async function userAct(_: UsersState | null, fd: FormData): Promise<Users
   if (r.status === 200) return { text: r.data.message ?? "Saved.", kind: r.data.kind === "fail" ? "fail" : "ok" };
   const msg = errorOf(r.data, "Not saved.");
   return { text: msg === DEMO ? DEMO_WORDS : msg, kind: msg === DEMO ? "info" : "fail" };
+}
+
+/** Make or revoke an API token. The answer stays in the action's state, never in the flash cookie or the URL: a new token
+ * is shown once, in this response only. A refused create keeps the entries. */
+export async function tokenAct(_: TokensState | null, fd: FormData): Promise<TokensState> {
+  const revoke = field(fd, "action") === "revoke";
+  const v = values(fd);
+  delete v.action;
+  const r = await apiPost<Answer & { token?: string; name?: string }>(revoke ? "/api/v1/admin/tokens/revoke" : "/api/v1/admin/tokens", v, formCsrf(fd));
+  const up = stepUpPath(r.data, "/admin/tokens");
+  if (up) redirect(up);
+  revalidatePath("/admin/tokens");
+  if (r.status === 200 && r.data.ok) return { text: r.data.message ?? "Saved.", kind: "ok", token: r.data.token, name: r.data.name };
+  const msg = errorOf(r.data, "Not saved.");
+  return { text: msg === DEMO ? DEMO_WORDS : msg, kind: msg === DEMO ? "info" : "fail", values: revoke ? undefined : v };
 }

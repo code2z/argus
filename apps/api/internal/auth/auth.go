@@ -141,6 +141,7 @@ func Con() *sql.DB {
 
 // Reset closes the handle (tests that switch DB).
 func Reset() {
+	forgetAPITokens() // before dbMu: ensureAPITokens holds its lock while it takes dbMu
 	dbMu.Lock()
 	defer dbMu.Unlock()
 	if dbConn != nil {
@@ -220,7 +221,7 @@ func Init(importHtpasswd string, admins []string) error {
 				}
 			}
 		}
-		for _, stmt := range strings.Split(MFA_SCHEMA, ";") {
+		for _, stmt := range strings.Split(MFA_SCHEMA+";"+API_TOKENS_SCHEMA, ";") {
 			if strings.TrimSpace(stmt) != "" {
 				if _, err := t.Exec(stmt); err != nil {
 					return err

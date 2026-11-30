@@ -14,6 +14,7 @@ import type { Banner, Me, Nav, Status } from "./types";
 async function forwarded(): Promise<Headers> {
   const h = new Headers(await headers());
   h.set("cookie", (await cookies()).toString());
+  h.delete("authorization"); // pages and actions act as the signed-in person, never as an API token
   return h;
 }
 

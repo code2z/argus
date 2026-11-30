@@ -28,7 +28,14 @@ function token(): string {
   return Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
 }
 
+// The paths the API service answers (next.config.ts rewrites); everything else is a page.
+const API_PATH = /^\/(api|auth|static)\/|^\/(favicon\.ico|apple-touch-icon\.png|inventory\.csv|cicd\/summary\.json|rca\/prompt\.md|ideas\/prompt\.md)$/;
+
 export function middleware(req: NextRequest) {
+  // An API token reads the JSON API only (the API checks it there); a page never renders for one.
+  if (/^bearer(\s|$)/i.test(req.headers.get("authorization") ?? "") && !API_PATH.test(req.nextUrl.pathname)) {
+    return NextResponse.json({ error: "api tokens are read-only" }, { status: 403, headers: { "cache-control": "no-store" } });
+  }
   const nonce = btoa(crypto.randomUUID());
   const csp = cspFor(nonce);
   const headers = new Headers(req.headers);

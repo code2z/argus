@@ -99,6 +99,8 @@ var POST_ROUTES = map[string]Policy{
 	"/api/v1/admin/outline":                    PolicySensitive,
 	"/api/v1/admin/save":                       PolicySensitive,
 	"/api/v1/admin/sources":                    PolicySensitive,
+	"/api/v1/admin/tokens":                     PolicySensitive,
+	"/api/v1/admin/tokens/revoke":              PolicySensitive,
 	"/api/v1/admin/users/act":                  PolicySensitive,
 	"/api/v1/admin/users/matrix":               PolicySensitive,
 	"/api/v1/admin/writing-style":              PolicySensitive,
