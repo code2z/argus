@@ -31,8 +31,8 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/sinaneysi/argus/internal/model"
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/model"
+	"github.com/code2z/argus/internal/py"
 )
 
 //go:embed run.md

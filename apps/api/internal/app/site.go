@@ -4,8 +4,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/access"
-	"github.com/sinaneysi/argus/internal/config"
+	"github.com/code2z/argus/internal/access"
+	"github.com/code2z/argus/internal/config"
 )
 
 // Site is the company-specific display configuration (docs/architecture/CONFIG.md §3): every value is an

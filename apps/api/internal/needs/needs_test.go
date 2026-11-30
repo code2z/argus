@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sinaneysi/argus/internal/config"
+	"github.com/code2z/argus/internal/config"
 )
 
 func lookup(vals map[string]string) func(string) config.Value {

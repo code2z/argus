@@ -8,7 +8,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 func apiHelpNodes(nodes []*helpNode, admin bool, pre string) []map[string]any {

@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sinaneysi/argus/internal/capability"
-	"github.com/sinaneysi/argus/internal/capability/keycloaktest"
+	"github.com/code2z/argus/internal/capability"
+	"github.com/code2z/argus/internal/capability/keycloaktest"
 )
 
 // TestKeycloakReadThroughActd: keycloak.read runs as a read-tier step for a release task (O8) with the client secret

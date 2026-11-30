@@ -21,7 +21,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 // The same classes and words as the task-agent error_class (docs/ROADMAP.md) (keep the two in step).

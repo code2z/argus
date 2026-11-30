@@ -13,7 +13,7 @@ import (
 
 	_ "modernc.org/sqlite"
 
-	"github.com/sinaneysi/argus/internal/migrate"
+	"github.com/code2z/argus/internal/migrate"
 )
 
 // testdata/ideas-parity.json: the reference job applied the same request files to the same synthetic ideas with

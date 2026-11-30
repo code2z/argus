@@ -13,9 +13,9 @@ import (
 	"io"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/auth"
-	"github.com/sinaneysi/argus/internal/config"
-	"github.com/sinaneysi/argus/internal/migrate"
+	"github.com/code2z/argus/internal/auth"
+	"github.com/code2z/argus/internal/config"
+	"github.com/code2z/argus/internal/migrate"
 )
 
 const tokensHelp = `usage: argus tokens <create|list|revoke> [flags]

@@ -4,7 +4,7 @@
 # The settings-in/out and auth paths below are the host side of the web app's mounts; adjust them to your install.
 [Unit]
 Description=Argus Settings -> Claude: replace or test the Claude token, egress check
-Documentation=https://github.com/sinaneysi/argus/blob/main/internal/app/helpdocs/settings.md
+Documentation=https://github.com/code2z/argus/blob/main/internal/app/helpdocs/settings.md
 After=network-online.target
 
 [Service]

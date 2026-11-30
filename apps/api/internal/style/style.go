@@ -19,7 +19,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/sinaneysi/argus/internal/config"
+	"github.com/code2z/argus/internal/config"
 )
 
 //go:embed default.md

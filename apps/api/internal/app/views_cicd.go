@@ -6,7 +6,7 @@ import (
 
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 // views_cicd.py: the CI/CD guardian pages (read-only).

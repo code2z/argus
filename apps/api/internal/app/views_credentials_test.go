@@ -13,7 +13,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sinaneysi/argus/internal/auth"
+	"github.com/code2z/argus/internal/auth"
 )
 
 func credFixture(t *testing.T, e *srvEnv) {

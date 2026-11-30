@@ -7,7 +7,7 @@ package app
 import (
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 func apiKubeCluster(c kubeCluster) map[string]any {

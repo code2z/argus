@@ -13,7 +13,7 @@ import (
 
 	_ "modernc.org/sqlite"
 
-	"github.com/sinaneysi/argus/internal/migrate"
+	"github.com/code2z/argus/internal/migrate"
 )
 
 const t0 = 1800000000

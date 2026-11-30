@@ -9,7 +9,7 @@ package app
 import (
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 // navLink is one page in a sidebar group: its label, its page, the other request paths that show it (Match), the

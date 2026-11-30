@@ -35,7 +35,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/config"
+	"github.com/code2z/argus/internal/config"
 	"golang.org/x/crypto/scrypt"
 
 	_ "modernc.org/sqlite"

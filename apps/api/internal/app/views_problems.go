@@ -9,7 +9,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 var probViews = [][3]string{{"open", "Open", ""}, {"suggestions", "Suggestions", ""}, {"resolved", "Resolved", ""},

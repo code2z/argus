@@ -3,7 +3,7 @@ package app
 import (
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 // views_certs.py: /certs grouped by certificate (table cert_groups), else the per-name page (PageCerts).

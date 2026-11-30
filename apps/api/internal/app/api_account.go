@@ -10,9 +10,9 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/auth"
-	"github.com/sinaneysi/argus/internal/oidc"
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/auth"
+	"github.com/code2z/argus/internal/oidc"
+	"github.com/code2z/argus/internal/py"
 )
 
 // apiGateAllows: what a session that must still change its password or enrol 2FA may reach (the gate in server.go).

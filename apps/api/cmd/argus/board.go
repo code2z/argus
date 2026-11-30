@@ -13,10 +13,10 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/board"
-	"github.com/sinaneysi/argus/internal/collect"
-	"github.com/sinaneysi/argus/internal/config"
-	"github.com/sinaneysi/argus/internal/notify"
+	"github.com/code2z/argus/internal/board"
+	"github.com/code2z/argus/internal/collect"
+	"github.com/code2z/argus/internal/config"
+	"github.com/code2z/argus/internal/notify"
 )
 
 const boardHelp = `usage: argus board sync [-full] [-dry-run] [-file PATH]

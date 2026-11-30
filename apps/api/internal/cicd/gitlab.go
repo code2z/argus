@@ -19,7 +19,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/notify"
+	"github.com/code2z/argus/internal/notify"
 )
 
 // ErrBudget: the call budget of this run is spent (the next run continues).

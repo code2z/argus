@@ -22,9 +22,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/capability"
-	"github.com/sinaneysi/argus/internal/migrate"
-	"github.com/sinaneysi/argus/internal/secret"
+	"github.com/code2z/argus/internal/capability"
+	"github.com/code2z/argus/internal/migrate"
+	"github.com/code2z/argus/internal/secret"
 )
 
 // fakeTokenDetail is a fake credential the secret scan must catch, built at run time.

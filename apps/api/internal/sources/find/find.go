@@ -32,9 +32,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/sources"
-	"github.com/sinaneysi/argus/internal/sources/catalogue"
-	"github.com/sinaneysi/argus/internal/sources/discover"
+	"github.com/code2z/argus/internal/sources"
+	"github.com/code2z/argus/internal/sources/catalogue"
+	"github.com/code2z/argus/internal/sources/discover"
 )
 
 // --- limits ----------------------------------------------------------------------------------------------------------

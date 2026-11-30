@@ -15,7 +15,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/sinaneysi/argus/internal/capability"
+	"github.com/code2z/argus/internal/capability"
 )
 
 // Prefix is the stub's path prefix (the capability must keep a GitLab URL's path).

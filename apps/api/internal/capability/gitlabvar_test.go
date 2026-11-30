@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sinaneysi/argus/internal/capability"
-	"github.com/sinaneysi/argus/internal/capability/gitlabtest"
+	"github.com/code2z/argus/internal/capability"
+	"github.com/code2z/argus/internal/capability/gitlabtest"
 )
 
 // secretValue is the synthetic variable value every test checks is never in a plan, a result or an error.

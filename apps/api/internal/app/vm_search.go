@@ -4,7 +4,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 // vm_search.py: Find a VM, shared by /inventory, /capacity and the sidebar box.

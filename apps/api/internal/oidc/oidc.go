@@ -38,8 +38,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/config"
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/config"
+	"github.com/code2z/argus/internal/py"
 )
 
 const (

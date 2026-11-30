@@ -8,7 +8,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 // apiHTTPS is a link root published, kept only when it is https (the Go pages' rule).

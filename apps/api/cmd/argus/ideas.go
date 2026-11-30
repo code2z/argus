@@ -12,10 +12,10 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/collect"
-	"github.com/sinaneysi/argus/internal/config"
-	"github.com/sinaneysi/argus/internal/ideas"
-	"github.com/sinaneysi/argus/internal/model"
+	"github.com/code2z/argus/internal/collect"
+	"github.com/code2z/argus/internal/config"
+	"github.com/code2z/argus/internal/ideas"
+	"github.com/code2z/argus/internal/model"
 )
 
 const ideasHelp = `usage: argus ideas apply [-file PATH]

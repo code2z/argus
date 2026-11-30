@@ -8,7 +8,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 var regexpOption = regexp.MustCompile(`(?s)<option value="([^"]*)"([^>]*)>(.*?)</option>`)

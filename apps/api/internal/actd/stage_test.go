@@ -6,7 +6,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/sinaneysi/argus/internal/capability"
+	"github.com/code2z/argus/internal/capability"
 )
 
 // ADR-0022 PR 5 review: the model's develop classification is not enough for a write step. The start approval signs

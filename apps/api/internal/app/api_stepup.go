@@ -5,8 +5,8 @@ package app
 // {"mfa": "stepup"} sends the visitor there and back.
 
 import (
-	"github.com/sinaneysi/argus/internal/auth"
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/auth"
+	"github.com/code2z/argus/internal/py"
 )
 
 func apiStepupJSON(qs py.QS, sess *Session) (any, *apiErr) {

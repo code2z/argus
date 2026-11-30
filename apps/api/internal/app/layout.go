@@ -6,7 +6,7 @@ import (
 
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 // SafeNext is safe_next(n): a local path to go to after login; anything else (other host, scheme, //, \,

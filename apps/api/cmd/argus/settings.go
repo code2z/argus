@@ -8,8 +8,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/sinaneysi/argus/internal/config"
-	"github.com/sinaneysi/argus/internal/settingsapply"
+	"github.com/code2z/argus/internal/config"
+	"github.com/code2z/argus/internal/settingsapply"
 )
 
 const settingsHelp = `usage: argus settings apply [-file PATH]

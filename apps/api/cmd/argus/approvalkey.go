@@ -10,9 +10,9 @@ import (
 	"io"
 	"os"
 
-	"github.com/sinaneysi/argus/internal/approvalkey"
-	"github.com/sinaneysi/argus/internal/capability"
-	"github.com/sinaneysi/argus/internal/config"
+	"github.com/code2z/argus/internal/approvalkey"
+	"github.com/code2z/argus/internal/capability"
+	"github.com/code2z/argus/internal/config"
 )
 
 const approvalKeyHelp = `usage: argus approval-key [-file F] init     create the key in ARGUS_APPROVAL_KEY_DIR when missing (the api also does at start)

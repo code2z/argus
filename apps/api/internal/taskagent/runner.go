@@ -30,7 +30,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/model"
+	"github.com/code2z/argus/internal/model"
 )
 
 //go:embed prompts/task-intake.md

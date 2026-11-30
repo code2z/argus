@@ -33,10 +33,10 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/auth"
-	"github.com/sinaneysi/argus/internal/brand"
-	"github.com/sinaneysi/argus/internal/oidc"
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/auth"
+	"github.com/code2z/argus/internal/brand"
+	"github.com/code2z/argus/internal/oidc"
+	"github.com/code2z/argus/internal/py"
 )
 
 const apiMaxBody = 8192

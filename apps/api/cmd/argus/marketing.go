@@ -21,12 +21,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/config"
-	"github.com/sinaneysi/argus/internal/marketing/googlebot"
-	"github.com/sinaneysi/argus/internal/needs"
-	"github.com/sinaneysi/argus/internal/notify"
-	"github.com/sinaneysi/argus/internal/sources"
-	"github.com/sinaneysi/argus/internal/worker"
+	"github.com/code2z/argus/internal/config"
+	"github.com/code2z/argus/internal/marketing/googlebot"
+	"github.com/code2z/argus/internal/needs"
+	"github.com/code2z/argus/internal/notify"
+	"github.com/code2z/argus/internal/sources"
+	"github.com/code2z/argus/internal/worker"
 )
 
 const marketingHelp = `usage: argus marketing googlebot collect|detect|sitemaps|seo [-file PATH]

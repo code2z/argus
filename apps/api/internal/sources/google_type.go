@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/marketing/google"
+	"github.com/code2z/argus/internal/marketing/google"
 )
 
 func checkGoogle(base, cred string, _ *Entry) (Check, error) {

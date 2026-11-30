@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/claudegate"
+	"github.com/code2z/argus/internal/claudegate"
 )
 
 var (

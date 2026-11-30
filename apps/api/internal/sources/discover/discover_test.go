@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/sources"
+	"github.com/code2z/argus/internal/sources"
 )
 
 // Obviously fake material: Northwind names, no real host or credential.

@@ -1,4 +1,4 @@
-module github.com/sinaneysi/argus
+module github.com/code2z/argus
 
 go 1.22.3
 

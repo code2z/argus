@@ -16,8 +16,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/config"
-	"github.com/sinaneysi/argus/internal/model"
+	"github.com/code2z/argus/internal/config"
+	"github.com/code2z/argus/internal/model"
 )
 
 // claudeOn is the Claude usage switch of Settings -> Claude: the live copy settings-out/claude.json when it exists

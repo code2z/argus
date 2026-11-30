@@ -19,10 +19,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/collect"
-	"github.com/sinaneysi/argus/internal/config"
-	"github.com/sinaneysi/argus/internal/incidents"
-	"github.com/sinaneysi/argus/internal/notify"
+	"github.com/code2z/argus/internal/collect"
+	"github.com/code2z/argus/internal/config"
+	"github.com/code2z/argus/internal/incidents"
+	"github.com/code2z/argus/internal/notify"
 )
 
 const incidentsHelp = `usage: argus incidents tick [-no-resolve] [-file PATH]

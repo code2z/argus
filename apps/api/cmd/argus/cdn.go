@@ -12,12 +12,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/config"
-	"github.com/sinaneysi/argus/internal/marketing/cdn"
-	"github.com/sinaneysi/argus/internal/marketing/googlebot"
-	"github.com/sinaneysi/argus/internal/needs"
-	"github.com/sinaneysi/argus/internal/sources"
-	"github.com/sinaneysi/argus/internal/worker"
+	"github.com/code2z/argus/internal/config"
+	"github.com/code2z/argus/internal/marketing/cdn"
+	"github.com/code2z/argus/internal/marketing/googlebot"
+	"github.com/code2z/argus/internal/needs"
+	"github.com/code2z/argus/internal/sources"
+	"github.com/code2z/argus/internal/worker"
 )
 
 // cdnSource is the Elasticsearch data source of the CDN logs: the one ARGUS_CDN_SOURCE names, else the first.

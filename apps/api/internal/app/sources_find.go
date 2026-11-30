@@ -14,10 +14,10 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/py"
-	"github.com/sinaneysi/argus/internal/sources"
-	"github.com/sinaneysi/argus/internal/sources/catalogue"
-	"github.com/sinaneysi/argus/internal/sources/find"
+	"github.com/code2z/argus/internal/py"
+	"github.com/code2z/argus/internal/sources"
+	"github.com/code2z/argus/internal/sources/catalogue"
+	"github.com/code2z/argus/internal/sources/find"
 )
 
 func sourcesFindJSON(qs py.QS, sess *Session) (any, *apiErr) {

@@ -29,7 +29,7 @@ import (
 	"runtime/debug"
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/sandbox"
+	"github.com/code2z/argus/internal/sandbox"
 
 	_ "time/tzdata" // ARGUS_TZ is validated in a scratch image too
 )

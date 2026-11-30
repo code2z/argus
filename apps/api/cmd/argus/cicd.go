@@ -18,10 +18,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/cicd"
-	"github.com/sinaneysi/argus/internal/config"
-	"github.com/sinaneysi/argus/internal/notify"
-	"github.com/sinaneysi/argus/internal/sources"
+	"github.com/code2z/argus/internal/cicd"
+	"github.com/code2z/argus/internal/config"
+	"github.com/code2z/argus/internal/notify"
+	"github.com/code2z/argus/internal/sources"
 )
 
 const cicdHelp = `usage: argus cicd scan|watch|audit|daily|seed|vars-meta [-budget N] [-file PATH]

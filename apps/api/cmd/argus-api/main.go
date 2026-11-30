@@ -25,11 +25,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/app"
-	"github.com/sinaneysi/argus/internal/auth"
-	"github.com/sinaneysi/argus/internal/config"
-	"github.com/sinaneysi/argus/internal/migrate"
-	"github.com/sinaneysi/argus/internal/oidc"
+	"github.com/code2z/argus/internal/app"
+	"github.com/code2z/argus/internal/auth"
+	"github.com/code2z/argus/internal/config"
+	"github.com/code2z/argus/internal/migrate"
+	"github.com/code2z/argus/internal/oidc"
 )
 
 func main() {

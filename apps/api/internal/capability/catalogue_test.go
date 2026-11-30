@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sinaneysi/argus/internal/capability"
+	"github.com/code2z/argus/internal/capability"
 )
 
 func TestCatalogueFromRegistryAndAllowLists(t *testing.T) {

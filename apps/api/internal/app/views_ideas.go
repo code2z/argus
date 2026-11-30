@@ -13,8 +13,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/auth"
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/auth"
+	"github.com/code2z/argus/internal/py"
 )
 
 var ideaStatusKind = map[string]string{"new": "", "review": "warn", "accepted": "ok", "rejected": "", "built": "ok"}

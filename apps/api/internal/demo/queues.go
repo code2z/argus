@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 // queues fills the queue pages (search, facets, 25 rows a page): a fuller backlog for ideas, problems and suggestions,
