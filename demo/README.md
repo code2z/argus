@@ -45,8 +45,9 @@ snapshot, VM pulse, CI/CD watcher) every minute, so every timestamp stays relati
 | `Dockerfile`, `compose.yml`, `compose.host.yml` | three images, all uid 65534 and read-only: `argus:web` (Next.js standalone on Node), `argus:api` (scratch, the Go JSON API) and `argus:data` (scratch, no network) |
 | `parity.sh` | development check: compares `argus demo generate` with the original Python generator from the git history |
 | `smoke.py` | development tool (Python, not shipped): signs in as the demo admin without JavaScript, renders Today and Review, checks the CSP nonce and the demo refusal |
-| `layout-sweep.mjs` | development tool (Node, not shipped): signs in as the demo admin and checks every page at four widths, sidebar open and collapsed, for covered, squeezed or overflowing text, sideways scroll and anything past the sidebar edge (DESIGN.md §10); exit 1 on any finding |
+| `layout-sweep.mjs` | development tool (Node, not shipped): signs in as the demo admin and checks every page at four widths, sidebar open and collapsed, for covered, squeezed or overflowing text, sideways scroll and anything past the sidebar edge (DESIGN.md §10); exit 1 on any finding; `--static <url>` checks a snapshot from `snapshot.py` |
 | `crawl.py` | development tool (Python, not shipped): crawl every route as viewer and admin (GET only) and print a status summary |
+| `snapshot.py` | development and CI tool (Python, not shipped): signs in as the demo admin, crawls every page and writes a static copy for GitHub Pages (no scripts, inert forms, a snapshot strip); `.github/workflows/pages.yml` runs it, see `docs/DEPLOY-DEMO.md` |
 
 Generate the data without Docker: `cd apps/api && go run ./cmd/argus demo generate -out /tmp/demo/data -auth /tmp/demo/auth`.
 The generator was ported from Python to Go with identical output (`parity.sh`); nothing Python is shipped.

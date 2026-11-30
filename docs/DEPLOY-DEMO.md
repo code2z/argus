@@ -16,6 +16,59 @@ terminates HTTPS for the name and routes by path to the two services (ADR-0018: 
 The demo data comes from the generator (`argus demo generate`), not from the collectors. The data container has no
 network, so `argus checks` stays off there (every `ARGUS_COLLECT_*` flag is 0 by default).
 
+## Static snapshot on GitHub Pages
+
+The workflow `.github/workflows/pages.yml` publishes a static copy of the demo on GitHub Pages, so the demo needs no
+server. It runs on every push to `main`, every night (fresh demo data) and by hand (Actions → Pages snapshot → Run
+workflow). The job:
+
+1. builds the three demo images from `demo/Dockerfile` and starts `demo/compose.yml` on the runner;
+2. runs `python3 -I demo/snapshot.py http://127.0.0.1:3000 --out _site`: signs in as the demo admin, follows every
+   link (GET only) and writes each page as static HTML;
+3. checks the result: the job fails on any 5xx, on a broken internal link, above 500 MB, or when it wrote fewer pages
+   than the floor (the larger of `PAGES_MIN`, default 400, and 80 % of the last run's count from the live
+   `snapshot.json`);
+4. runs `demo/layout-sweep.mjs --static` on the snapshot (0 findings required);
+5. uploads the folder with `actions/upload-pages-artifact` and deploys it with `actions/deploy-pages` (only from
+   `main`; the build job has `contents: read` and `pages: read`, the deploy job `pages: write` and `id-token: write`).
+
+What the snapshot does to each page:
+
+| app | snapshot |
+|---|---|
+| a query variant (`/incidents?tab=open`, `/review?sel=…`) | its own folder (`/incidents/tab-open/`), every link rewritten; a variant that was not crawled (a filter form, a typed URL) shows the base page, because Pages ignores query strings. Filter combinations are not crawled (see `follow()` in `demo/snapshot.py`) |
+| scripts and the per-request nonce CSP header | every script removed (the app works without JavaScript); a `<meta>` CSP with `script-src 'none'` instead |
+| a form that posts (every write, the theme and sidebar switches) | still shown, but it leads to the note page "This is a static snapshot of the demo; changes are disabled." |
+| sign-in, sign-out, Account and Two-factor | links lead to the same note |
+| top of every page | the demo strip says "Static demo snapshot · data generated <date>" |
+| not found | `404.html` in the app's shell |
+
+What the snapshot cannot do: no sign-in (every page is the demo admin's view), no API (`/api/*`) and no server
+actions, forms are inert, no live refresh, search in the sidebar only goes to the Inventory page, and the data is as of
+the last build. For any of that, run the demo yourself (`docker compose -f demo/compose.yml up`).
+
+Run it locally against a running demo:
+
+```sh
+docker compose -f demo/compose.yml up -d --wait
+python3 -I demo/snapshot.py http://127.0.0.1:3000 --out _site            # base path /argus
+mkdir -p /tmp/serve && ln -sfn "$PWD/_site" /tmp/serve/argus && (cd /tmp/serve && python3 -m http.server 8000 &)
+node demo/layout-sweep.mjs --static http://127.0.0.1:8000/argus           # open http://127.0.0.1:8000/argus/today/
+```
+
+**One-time setup (an organisation or repository admin):**
+
+1. Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+2. Run the workflow once (Actions → Pages snapshot → Run workflow, branch `main`). The site is
+   `https://<owner>.github.io/<repo>/` (base path `/<repo>`, taken from the Pages settings).
+3. Optional custom domain: Settings → Pages → Custom domain, plus the DNS record GitHub shows there. With a custom
+   domain the base path becomes empty on its own. The repository variable `PAGES_CNAME` (Settings → Secrets and
+   variables → Actions → Variables) also writes a `CNAME` file into the snapshot; the Settings field is what counts
+   for a site deployed by Actions. `PAGES_MIN` changes the fixed page floor.
+4. Settings → Environments → `github-pages`: keep the deployment branch rule at `main`.
+
+Once the Pages site is live and checked, the demo VM below is no longer needed.
+
 ## Routing (Caddy, `/etc/caddy/Caddyfile`)
 
 Next.js serves every page and everything unknown (its 404). The API serves `/api/*`, `/auth/*`, `/static/*` (fonts and
