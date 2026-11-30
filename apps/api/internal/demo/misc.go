@@ -293,6 +293,27 @@ func (g *Gen) auth() {
 		g.exec(t, "INSERT INTO auth_audit (at, actor, action, target, detail, ip, method, outcome) VALUES (?,?,?,?,?,?,?,?)",
 			g.t(a.ago), a.actor, a.action, a.target, a.detail, "10.20.10.25", a.method, a.outcome)
 	}
+	// API tokens (Settings -> API tokens): the hashes are of no token anyone has, so none of them signs in
+	for _, k := range []struct {
+		name, role, by, cidrs, ip string
+		made, expires, used       float64
+		revoked                   bool
+	}{
+		{"metrics-export", "viewer", DEMO_ADMIN, "10.20.0.0/16", "10.20.10.40", 20 * D, -70 * D, 2 * H, false},
+		{"report-bot", "admin", "cli", "", "10.20.10.41", 45 * D, -45 * D, 26 * H, false},
+		{"old-dashboard", "viewer", DEMO_ADMIN, "", "", 120 * D, -245 * D, 0, true},
+	} {
+		h := h12(k.name+"|a") + h12(k.name+"|b") + h12(k.name+"|c") + h12(k.name+"|d") + h12(k.name+"|e") + h12(k.name + "|f")[:4]
+		var used, ip, revoked any
+		if k.used > 0 {
+			used, ip = g.t(k.used), k.ip
+		}
+		if k.revoked {
+			revoked = g.t(30 * D)
+		}
+		g.exec(t, `INSERT INTO api_tokens (name, token_hash, prefix, role, created_by, created_at, expires_at, last_used_at, last_ip, revoked_at, allow_cidrs)
+		           VALUES (?,?,?,?,?,?,?,?,?,?,?)`, k.name, h, h[:8], k.role, k.by, g.t(k.made), g.t(k.expires), used, ip, revoked, k.cidrs)
+	}
 	if err := t.Commit(); err != nil {
 		panic(err)
 	}

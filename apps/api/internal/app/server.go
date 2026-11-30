@@ -136,10 +136,42 @@ func (h *reqCtx) cookie(name string) string {
 
 func (h *reqCtx) token() string { return h.cookie(auth.COOKIE) }
 
+// bearer is the value of an "Authorization: Bearer ..." header; ok is false without one (another scheme, such as Basic
+// from an edge, is not a bearer token). A request with a bearer token is never served as a cookie session.
+func (h *reqCtx) bearer() (string, bool) {
+	v := strings.TrimSpace(h.r.Header.Get("Authorization"))
+	if len(v) < 6 || !strings.EqualFold(v[:6], "bearer") || len(v) > 6 && v[6] != ' ' && v[6] != '\t' {
+		return "", false
+	}
+	return strings.TrimSpace(v[6:]), true // an empty token is still a token attempt (401), never the cookie
+}
+
+// errTokenReadOnly answers a bearer token on a write, an account or sign-in route, or anything but a GET.
+var errTokenReadOnly = &apiErr{403, "api tokens are read-only"}
+
+// tokenSession is the session of the request's bearer token, or nil after a JSON 403 (not a GET) or 401 (the same
+// answer for an unknown, expired, revoked, address-refused or orphaned token).
+func (h *reqCtx) tokenSession(tok string) *Session {
+	if h.r.Method != "GET" && h.r.Method != "HEAD" {
+		h.apiFail(errTokenReadOnly)
+		return nil
+	}
+	sess := auth.LookupAPIToken(tok, h.ip())
+	h.c.Sess = sess
+	if sess == nil {
+		h.apiFail(&apiErr{401, "invalid token"})
+		return nil
+	}
+	return sess
+}
+
 func (h *reqCtx) notFound() { h.apiFail(&apiErr{404, "not found"}) }
 
 // gate is the session of a download route, or nil after a redirect to the web app's sign-in, account or 2FA page.
 func (h *reqCtx) gate() *Session {
+	if tok, ok := h.bearer(); ok { // a script: JSON 401, never a redirect to a sign-in page
+		return h.tokenSession(tok)
+	}
 	h.c.Sess = auth.GetSession(h.token())
 	if h.c.Sess == nil {
 		h.redirect("/login?" + py.UrlencodeKV("next", h.r.RequestURI))
@@ -208,7 +240,9 @@ func (h *reqCtx) doGET() {
 	qs := py.ParseQS(h.url.Query)
 	switch path {
 	case "/auth/login", "/auth/callback":
-		if !oidc.Configured() {
+		if _, tok := h.bearer(); tok {
+			h.apiFail(errTokenReadOnly)
+		} else if !oidc.Configured() {
 			h.notFound()
 		} else if path == "/auth/login" {
 			h.ssoLogin(qs)
@@ -225,7 +259,7 @@ func (h *reqCtx) doGET() {
 // download serves the files the web app links to, with the session gate of a browser link (the summary is read by
 // scripts: 401, no redirect).
 func (h *reqCtx) download(path string, qs py.QS) {
-	if path == "/cicd/summary.json" && auth.GetSession(h.token()) == nil {
+	if _, tok := h.bearer(); path == "/cicd/summary.json" && !tok && auth.GetSession(h.token()) == nil {
 		h.apiFail(&apiErr{401, "login required"})
 		return
 	}
@@ -352,6 +386,10 @@ func hmacEq(a, b string) bool {
 
 // doPOST: every write goes through the JSON API (api.go); there is no other POST route.
 func (h *reqCtx) doPOST() {
+	if _, tok := h.bearer(); tok { // read-only, whatever the token's role
+		h.apiFail(errTokenReadOnly)
+		return
+	}
 	if path := h.url.Path; strings.HasPrefix(path, "/api/") {
 		h.apiPOST(path)
 		return

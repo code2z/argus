@@ -24,6 +24,14 @@ describe("middleware", () => {
     expect(r.cookies.get("argus_flash")?.value).toBe("");
     expect(r.headers.get("x-middleware-request-x-flash")).toBe("x");
   });
+  it("refuses a bearer token on a page, and lets it through to the API", () => {
+    const page = middleware(new NextRequest("https://argus.example/admin", { headers: { authorization: "Bearer argus_pat_x" } }));
+    expect(page.status).toBe(403);
+    const api = middleware(new NextRequest("https://argus.example/api/v1/status", { headers: { authorization: "Bearer argus_pat_x" } }));
+    expect(api.status).toBe(200);
+    const basic = middleware(new NextRequest("https://argus.example/admin", { headers: { authorization: "Basic eDp5" } }));
+    expect(basic.status).toBe(200);
+  });
   it("keeps the CSP strict outside development", () => {
     expect(cspFor("n")).toContain("form-action 'self'");
     expect(cspFor("n")).toContain("base-uri 'none'");

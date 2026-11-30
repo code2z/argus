@@ -74,6 +74,18 @@ roles only.
   session id prefix, method, outcome, reason; never a code) mirrored to root's `settings-out/audit.log`, with a Matrix
   notice for resets and recovery-code use.
 - **Client address:** `X-Real-IP` is trusted only from `OPS_TRUSTED_PROXIES` (the two stage edges and loopback).
+- **API tokens (read-only):** for scripts and agents that call the JSON API without SSO or 2FA. Header
+  `Authorization: Bearer argus_pat_<43 chars>` (32 random bytes, base64url); only the SHA-256 is stored (auth.db
+  `api_tokens`, migration `auth/0002`), the token is shown once. Accepted only on GET routes of `/api/v1` and the
+  download GETs; every POST, the account, 2FA and sign-in routes, `/api/v1/me`, `/api/v1/csrf` and every web page refuse
+  it with 403 `api tokens are read-only`, whatever its role. The session it yields: user `token:<name>`, the token's
+  role, source and 2FA method `token`, no CSRF secret; no password-change or enrolment gate. Refused (always the same 401
+  `invalid token`) when unknown, expired (required, 1–365 days, default 90), revoked, the client address
+  (the same one as above) is outside its `allow_cidrs`, or its owner (the admin who made it) is disabled or deleted; an
+  admin token whose owner is no longer an admin acts as viewer. Tokens made with `argus tokens create` without `-by`
+  have no owner (`cli`). `last_used_at`/`last_ip` are written at most once a minute. Make and revoke: Settings → API
+  tokens (admins, sensitive class, CSRF, refused in the demo) or `argus tokens create|list|revoke`; create, revoke
+  and refused use of a known token (at most once per token per 5 minutes) go to `auth_audit`.
 
 ### 2.2 Agents
 

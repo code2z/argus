@@ -719,6 +719,12 @@ export type AdminUsers = {
   mfa: { required: boolean; fromEnv: boolean; note: string; events: { at: number; actor: string; action: string; outcome: string; target: string; detail: string; reason: string }[] };
 };
 
+export type ApiToken = {
+  name: string; prefix: string; role: string; createdBy: string; createdAt: number; expiresAt: number; lastUsedAt: number; lastIp: string;
+  revokedAt: number; allowCidrs: string; state: "active" | "expired" | "revoked";
+};
+export type AdminTokens = { rows: ApiToken[]; active: number; defaultDays: number; maxDays: number; prefix: string };
+
 export type AdminBoard = {
   user: string; host: string; project: string; queued: number; state: Banner[]; problems: string[]; notices: Banner[]; refresh: { seconds: number } | null;
   connection: Fact[]; autoIncidents: boolean; hosts: string;

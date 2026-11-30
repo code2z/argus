@@ -411,6 +411,25 @@ s, h, body2 = req("GET", "/api/v1/settings/writing-style")
 ok(s == 200 and "ASD-STE100" in body2, f"GET /api/v1/settings/writing-style answers ({s})")
 s, h, body2 = req("POST", "/api/v1/admin/writing-style", '{"action":"reset"}', {"Content-Type": "application/json", "X-CSRF-Token": tok})
 ok(s == 403 and "Disabled in the demo" in body2, f"POST /api/v1/admin/writing-style refused in the demo ({s})")
+# Settings: API tokens; the demo's tokens (never a token or hash), Make a token refused in the demo, a bearer token is
+# read-only: a wrong one is 401 on the API, any one is 403 on a write and on a page
+tk = next_page("/admin/tokens", "<h1>API tokens</h1>", "metrics-export", "argus_pat_", "Make a token", 'name="cidrs"', 'value="revoke"')
+tf = [f for f in forms(tk) if 'name="cidrs"' in f[2]]
+ok(len(tf) == 1, "API tokens offers the Make a token form")
+if tf:
+    s, h, body2 = post_form("/admin/tokens", tf[0][1], {"name": "smoke-test"})
+    ok("Disabled in the demo" in body2 and "Copy the token now" not in body2, f"Make a token shows the demo refusal ({s})")
+s, h, body2 = req("GET", "/api/v1/admin/tokens")
+ok(s == 200 and "metrics-export" in body2 and "token_hash" not in body2, f"GET /api/v1/admin/tokens answers ({s})")
+s, h, body2 = req("POST", "/api/v1/admin/tokens", '{"name":"smoke-test"}', {"Content-Type": "application/json", "X-CSRF-Token": tok})
+ok(s == 403 and "Disabled in the demo" in body2, f"POST /api/v1/admin/tokens refused in the demo ({s})")
+fake = {"Authorization": "Bearer argus_pat_" + "x" * 43}
+s, h, body2 = req("GET", "/api/v1/status", None, fake)
+ok(s == 401 and "invalid token" in body2, f"a wrong API token is 401 ({s})")
+s, h, body2 = req("POST", "/api/v1/admin/tokens", '{"name":"smoke-test"}', dict(fake, **{"Content-Type": "application/json", "X-CSRF-Token": tok}))
+ok(s == 403 and "read-only" in body2, f"an API token on a write is 403 ({s})")
+s, h, body2 = req("GET", "/admin", None, fake)
+ok(s == 403 and "read-only" in body2, f"an API token on a page is 403 ({s})")
 # Settings: Data sources on Next; add, check and save are refused in the demo, no credential value on the page
 sb2 = next_page("/admin/sources", "<h1>Data sources</h1>", 'id="src-now"', "Add data source", "Check all now", "Edit…", "credential ends")
 next_page("/admin/sources?add=1", "Add a data source", "Coming next")
