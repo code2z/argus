@@ -18,9 +18,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/sinaneysi/argus/internal/capability"
-	"github.com/sinaneysi/argus/internal/notify"
-	"github.com/sinaneysi/argus/internal/secret"
+	"github.com/code2z/argus/internal/capability"
+	"github.com/code2z/argus/internal/notify"
+	"github.com/code2z/argus/internal/secret"
 )
 
 // Record is one audit line (ADR-0022 D7): one per phase (plan, apply, verify, rollback, refused). The members

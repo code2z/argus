@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 const proposalsTestSchema = `CREATE TABLE IF NOT EXISTS proposals (

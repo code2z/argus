@@ -11,7 +11,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 
 	_ "modernc.org/sqlite" // pure-Go SQLite: a static, CGO-free binary
 )

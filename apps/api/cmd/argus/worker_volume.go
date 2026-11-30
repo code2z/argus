@@ -17,15 +17,15 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/board"
-	"github.com/sinaneysi/argus/internal/claudetoken"
-	"github.com/sinaneysi/argus/internal/config"
-	"github.com/sinaneysi/argus/internal/kube"
-	"github.com/sinaneysi/argus/internal/needs"
-	"github.com/sinaneysi/argus/internal/settingsapply"
-	"github.com/sinaneysi/argus/internal/sources"
-	"github.com/sinaneysi/argus/internal/sources/discover"
-	"github.com/sinaneysi/argus/internal/worker"
+	"github.com/code2z/argus/internal/board"
+	"github.com/code2z/argus/internal/claudetoken"
+	"github.com/code2z/argus/internal/config"
+	"github.com/code2z/argus/internal/kube"
+	"github.com/code2z/argus/internal/needs"
+	"github.com/code2z/argus/internal/settingsapply"
+	"github.com/code2z/argus/internal/sources"
+	"github.com/code2z/argus/internal/sources/discover"
+	"github.com/code2z/argus/internal/worker"
 )
 
 // applyEvery is how often the worker looks for saved settings and Claude requests.

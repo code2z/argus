@@ -7,7 +7,7 @@ package app
 import (
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 func apiBackupTarget(t *py.OMap) map[string]any {

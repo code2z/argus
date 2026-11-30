@@ -12,7 +12,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sinaneysi/argus/internal/auth"
+	"github.com/code2z/argus/internal/auth"
 )
 
 var probRowRe = regexp.MustCompile(`<li id="p-(\d+)">`)

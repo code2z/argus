@@ -36,9 +36,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/kube"
-	"github.com/sinaneysi/argus/internal/secret"
-	"github.com/sinaneysi/argus/internal/sources"
+	"github.com/code2z/argus/internal/kube"
+	"github.com/code2z/argus/internal/secret"
+	"github.com/code2z/argus/internal/sources"
 	_ "modernc.org/sqlite"
 )
 

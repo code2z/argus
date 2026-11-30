@@ -11,10 +11,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/actd"
-	"github.com/sinaneysi/argus/internal/capability"
-	"github.com/sinaneysi/argus/internal/capability/gitlabtest"
-	"github.com/sinaneysi/argus/internal/secret"
+	"github.com/code2z/argus/internal/actd"
+	"github.com/code2z/argus/internal/capability"
+	"github.com/code2z/argus/internal/capability/gitlabtest"
+	"github.com/code2z/argus/internal/secret"
 )
 
 // TestSealedInputsPassThrough (ADR-0022 PR 3): the api seals the value; the worker stores and forwards the ciphertext

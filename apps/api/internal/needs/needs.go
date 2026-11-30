@@ -18,7 +18,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/config"
+	"github.com/code2z/argus/internal/config"
 )
 
 // Kind is one data-source type a feature can need.

@@ -9,9 +9,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sinaneysi/argus/internal/config"
-	"github.com/sinaneysi/argus/internal/migrate"
-	"github.com/sinaneysi/argus/internal/needs"
+	"github.com/code2z/argus/internal/config"
+	"github.com/code2z/argus/internal/migrate"
+	"github.com/code2z/argus/internal/needs"
 )
 
 // The marketing jobs wait for the module, then for Grafana and the edge groups file, and say which one is missing.

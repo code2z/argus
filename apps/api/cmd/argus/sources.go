@@ -8,9 +8,9 @@ import (
 	"path/filepath"
 	"regexp"
 
-	"github.com/sinaneysi/argus/internal/config"
-	"github.com/sinaneysi/argus/internal/secret"
-	"github.com/sinaneysi/argus/internal/sources"
+	"github.com/code2z/argus/internal/config"
+	"github.com/code2z/argus/internal/secret"
+	"github.com/code2z/argus/internal/sources"
 )
 
 const sourcesHelp = `usage: argus sources list [type]

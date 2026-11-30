@@ -5,7 +5,7 @@
 # argus-sources-discover.timer and by Discover now (argus-sources-actions.service).
 [Unit]
 Description=Argus data sources: discovery and the routing catalogue
-Documentation=https://github.com/sinaneysi/argus/blob/main/docs/architecture/adr/0017-data-sources.md
+Documentation=https://github.com/code2z/argus/blob/main/docs/architecture/adr/0017-data-sources.md
 After=network-online.target
 Wants=network-online.target
 

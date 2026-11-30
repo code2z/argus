@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sinaneysi/argus/internal/capability"
-	"github.com/sinaneysi/argus/internal/taskagent"
+	"github.com/code2z/argus/internal/capability"
+	"github.com/code2z/argus/internal/taskagent"
 )
 
 // recordedRegistry is the catalogue a recorded intake planned against: http.check on health.example.com and the

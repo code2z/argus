@@ -18,7 +18,7 @@ import (
 
 	_ "modernc.org/sqlite"
 
-	"github.com/sinaneysi/argus/internal/secret"
+	"github.com/code2z/argus/internal/secret"
 )
 
 // testdata/merge-parity.json: the earlier installation's merge rule (its markers renamed to argus) on synthetic

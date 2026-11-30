@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sinaneysi/argus/internal/auth"
+	"github.com/code2z/argus/internal/auth"
 )
 
 // argus tokens on the volume's auth database: create prints the token once (stdout only), list never shows it, revoke

@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 const secretCanary = "canary-Zq7vX2pL9sK4mN8w" // secret-scan: allow (fake test fixture)

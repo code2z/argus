@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/marketing/googlebot"
-	"github.com/sinaneysi/argus/internal/migrate"
+	"github.com/code2z/argus/internal/marketing/googlebot"
+	"github.com/code2z/argus/internal/migrate"
 )
 
 func nets() googlebot.Nets {

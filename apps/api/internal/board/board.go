@@ -50,9 +50,9 @@ import (
 
 	_ "modernc.org/sqlite"
 
-	"github.com/sinaneysi/argus/internal/lessons"
-	"github.com/sinaneysi/argus/internal/notify"
-	"github.com/sinaneysi/argus/internal/secret"
+	"github.com/code2z/argus/internal/lessons"
+	"github.com/code2z/argus/internal/notify"
+	"github.com/code2z/argus/internal/secret"
 )
 
 // Options say where the job reads and writes, and how it names things.

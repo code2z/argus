@@ -14,12 +14,12 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/collect"
-	"github.com/sinaneysi/argus/internal/config"
-	"github.com/sinaneysi/argus/internal/migrate"
-	"github.com/sinaneysi/argus/internal/needs"
-	"github.com/sinaneysi/argus/internal/notify"
-	"github.com/sinaneysi/argus/internal/sources"
+	"github.com/code2z/argus/internal/collect"
+	"github.com/code2z/argus/internal/config"
+	"github.com/code2z/argus/internal/migrate"
+	"github.com/code2z/argus/internal/needs"
+	"github.com/code2z/argus/internal/notify"
+	"github.com/code2z/argus/internal/sources"
 )
 
 const checksHelp = `usage: argus checks <alerts|certs|backups|all> [-file PATH]

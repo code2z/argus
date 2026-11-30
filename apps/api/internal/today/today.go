@@ -39,7 +39,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 //go:embed today.json

@@ -10,9 +10,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/auth"
-	"github.com/sinaneysi/argus/internal/oidc"
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/auth"
+	"github.com/code2z/argus/internal/oidc"
+	"github.com/code2z/argus/internal/py"
 )
 
 // The pages server.py renders itself (the rest live in the views_* ports).

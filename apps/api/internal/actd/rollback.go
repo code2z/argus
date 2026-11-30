@@ -3,7 +3,7 @@ package actd
 import (
 	"context"
 
-	"github.com/sinaneysi/argus/internal/capability"
+	"github.com/code2z/argus/internal/capability"
 )
 
 // rollback is the manual rollback (D7, request agent-rollback {action_id, step}): an admin's signed rollback of one

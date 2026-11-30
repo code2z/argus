@@ -31,9 +31,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/sinaneysi/argus/internal/incidents"
-	"github.com/sinaneysi/argus/internal/notify"
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/incidents"
+	"github.com/code2z/argus/internal/notify"
+	"github.com/code2z/argus/internal/py"
 )
 
 // Options configure the job.

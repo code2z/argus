@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sinaneysi/argus/internal/actd"
-	"github.com/sinaneysi/argus/internal/config"
-	"github.com/sinaneysi/argus/internal/migrate"
+	"github.com/code2z/argus/internal/actd"
+	"github.com/code2z/argus/internal/config"
+	"github.com/code2z/argus/internal/migrate"
 )
 
 func TestActdLegacyLayoutDoesNotStart(t *testing.T) {

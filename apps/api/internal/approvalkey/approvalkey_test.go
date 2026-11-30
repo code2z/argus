@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/sinaneysi/argus/internal/capability"
+	"github.com/code2z/argus/internal/capability"
 )
 
 func TestLoadCreatesOnce(t *testing.T) {

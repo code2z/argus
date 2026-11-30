@@ -11,9 +11,9 @@ import (
 	"os"
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/claudetoken"
-	"github.com/sinaneysi/argus/internal/config"
-	"github.com/sinaneysi/argus/internal/secret"
+	"github.com/code2z/argus/internal/claudetoken"
+	"github.com/code2z/argus/internal/config"
+	"github.com/code2z/argus/internal/secret"
 )
 
 const rekeyHelp = `

@@ -17,8 +17,8 @@ import (
 
 	qrcode "github.com/skip2/go-qrcode"
 
-	"github.com/sinaneysi/argus/internal/auth"
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/auth"
+	"github.com/code2z/argus/internal/py"
 )
 
 // Policy is how a POST route is protected.

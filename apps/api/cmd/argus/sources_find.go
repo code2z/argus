@@ -12,9 +12,9 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/sources/catalogue"
-	"github.com/sinaneysi/argus/internal/sources/discover"
-	"github.com/sinaneysi/argus/internal/sources/find"
+	"github.com/code2z/argus/internal/sources/catalogue"
+	"github.com/code2z/argus/internal/sources/discover"
+	"github.com/code2z/argus/internal/sources/find"
 )
 
 var runIDRe = regexp.MustCompile(`^[A-Za-z0-9._:-]{1,64}$`)

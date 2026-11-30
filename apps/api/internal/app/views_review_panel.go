@@ -10,7 +10,7 @@ package app
 import (
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 // rvGenericEvidence: texts that name no observation (what the intake writes when the source gave nothing).

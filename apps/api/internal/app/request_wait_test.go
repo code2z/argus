@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 // fakeNow pins Now() to the local time of a 14-digit request timestamp plus off seconds.

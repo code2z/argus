@@ -24,9 +24,9 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/capability"
-	"github.com/sinaneysi/argus/internal/notify"
-	"github.com/sinaneysi/argus/internal/secret"
+	"github.com/code2z/argus/internal/capability"
+	"github.com/code2z/argus/internal/notify"
+	"github.com/code2z/argus/internal/secret"
 )
 
 // MaxRequestBytes is the largest request file actd reads.

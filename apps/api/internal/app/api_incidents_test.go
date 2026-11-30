@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sinaneysi/argus/internal/auth"
+	"github.com/code2z/argus/internal/auth"
 )
 
 var v1IncReads = []string{"/api/v1/incidents", "/api/v1/incidents/findings", "/api/v1/alerts", "/api/v1/problems", "/api/v1/rca"}

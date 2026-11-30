@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 const fixHostile = `<script>alert(1)</script><img src=x onerror=alert(2)>`

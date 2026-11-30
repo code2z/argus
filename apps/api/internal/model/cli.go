@@ -27,7 +27,7 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/sinaneysi/argus/internal/sandbox"
+	"github.com/code2z/argus/internal/sandbox"
 )
 
 // cliEnv is what the Claude CLI may see: PATH, HOME, LANG, TZ, the login and the proxies; nothing of the worker's own

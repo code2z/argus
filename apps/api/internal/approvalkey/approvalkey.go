@@ -16,7 +16,7 @@ import (
 	"regexp"
 	"syscall"
 
-	"github.com/sinaneysi/argus/internal/capability"
+	"github.com/code2z/argus/internal/capability"
 )
 
 // The files in the key folder.

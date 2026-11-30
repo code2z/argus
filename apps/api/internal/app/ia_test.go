@@ -14,8 +14,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sinaneysi/argus/internal/auth"
-	"github.com/sinaneysi/argus/internal/demo"
+	"github.com/code2z/argus/internal/auth"
+	"github.com/code2z/argus/internal/demo"
 )
 
 // iaSetup is srvSetup on the demo data set (fictional Northwind), with Today and Problems on.

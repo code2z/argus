@@ -42,7 +42,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/sinaneysi/argus/internal/notify"
+	"github.com/code2z/argus/internal/notify"
 )
 
 // Limits of the reference job (its environment defaults).

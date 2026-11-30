@@ -14,9 +14,9 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/config"
-	"github.com/sinaneysi/argus/internal/today"
-	"github.com/sinaneysi/argus/internal/worker"
+	"github.com/code2z/argus/internal/config"
+	"github.com/code2z/argus/internal/today"
+	"github.com/code2z/argus/internal/worker"
 )
 
 const todayHelp = `usage: argus today tick|plan|apply|show|status [-file PATH] [-force] [-replan]

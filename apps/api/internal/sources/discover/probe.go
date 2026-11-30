@@ -9,8 +9,8 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/kube"
-	"github.com/sinaneysi/argus/internal/sources"
+	"github.com/code2z/argus/internal/kube"
+	"github.com/code2z/argus/internal/sources"
 )
 
 // IsBudget says a cap (calls, time, answer size) stopped a probe: what it found is partial.

@@ -13,8 +13,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/incidents"
-	"github.com/sinaneysi/argus/internal/migrate"
+	"github.com/code2z/argus/internal/incidents"
+	"github.com/code2z/argus/internal/migrate"
 
 	_ "modernc.org/sqlite"
 )

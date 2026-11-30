@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 // views_readiness.py: Overview card "Sales-event readiness" (bin/readiness.py output), shown from D-before to

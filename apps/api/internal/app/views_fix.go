@@ -9,7 +9,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 var fixKindLabel = map[string]string{"mitigation": "mitigation", "permanent fix": "permanent fix", "permanent": "permanent fix",

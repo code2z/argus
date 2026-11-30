@@ -3,7 +3,7 @@ package demo
 import (
 	"fmt"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 // msg is a chat message; it returns the event id.

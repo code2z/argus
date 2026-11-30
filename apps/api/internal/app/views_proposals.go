@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 var proposalPaths = [][2]string{{"qa", "QA and monitoring intake"}, {"page", "Page-level production incidents"},

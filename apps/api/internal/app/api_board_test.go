@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sinaneysi/argus/internal/auth"
+	"github.com/code2z/argus/internal/auth"
 )
 
 var v1BoardWrites = []string{"/api/v1/board/create", "/api/v1/board/comment", "/api/v1/board/move", "/api/v1/board/assign", "/api/v1/board/fixer",

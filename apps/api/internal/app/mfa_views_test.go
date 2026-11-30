@@ -19,8 +19,8 @@ import (
 
 	qrcode "github.com/skip2/go-qrcode"
 
-	"github.com/sinaneysi/argus/internal/auth"
-	"github.com/sinaneysi/argus/internal/oidc"
+	"github.com/code2z/argus/internal/auth"
+	"github.com/code2z/argus/internal/oidc"
 )
 
 // mfaClock pins the app and auth clocks together; adv moves both.

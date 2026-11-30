@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/sinaneysi/argus/internal/migrate"
+	"github.com/code2z/argus/internal/migrate"
 )
 
 const migrateHelp = `usage: argus migrate [-file argus.env] [-status] [-json]

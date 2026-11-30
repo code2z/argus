@@ -8,7 +8,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 func deliveryPost(path string, body map[string]any, sess *Session) (any, *apiErr) {

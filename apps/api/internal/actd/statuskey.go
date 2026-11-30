@@ -10,7 +10,7 @@ import (
 	"path/filepath"
 	"syscall"
 
-	"github.com/sinaneysi/argus/internal/capability"
+	"github.com/code2z/argus/internal/capability"
 )
 
 // StatusKeyPath is actd's status signing key (Ed25519, PKCS#8 PEM, 0600) in its own volume.

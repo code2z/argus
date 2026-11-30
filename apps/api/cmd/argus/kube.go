@@ -7,8 +7,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/sinaneysi/argus/internal/config"
-	"github.com/sinaneysi/argus/internal/kube"
+	"github.com/code2z/argus/internal/config"
+	"github.com/code2z/argus/internal/kube"
 )
 
 const kubeSecretsHelp = `

@@ -14,8 +14,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/auth"
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/auth"
+	"github.com/code2z/argus/internal/py"
 )
 
 var backupTemplatesURL = GITLAB_URL + "/" + BACKUP_TEMPLATES_REPO

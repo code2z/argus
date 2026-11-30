@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sinaneysi/argus/internal/auth"
+	"github.com/code2z/argus/internal/auth"
 )
 
 // The package's tests run with the marketing module on (the pages they check include SEO); TestModuleSwitch turns it

@@ -5,7 +5,7 @@ import (
 	"os"
 	"strconv"
 
-	"github.com/sinaneysi/argus/internal/capability"
+	"github.com/code2z/argus/internal/capability"
 )
 
 // Status is actions/actd-status.json in the shared volume (no secret): the heartbeat, the mode, the chain head

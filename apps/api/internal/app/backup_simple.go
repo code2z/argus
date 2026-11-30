@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 // BSSchedule is one schedule chip: key, label, cron.

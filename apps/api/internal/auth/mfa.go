@@ -23,7 +23,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/brand"
+	"github.com/code2z/argus/internal/brand"
 )
 
 const MFA_SCHEMA = `

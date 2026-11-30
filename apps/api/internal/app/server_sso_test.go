@@ -23,8 +23,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/auth"
-	"github.com/sinaneysi/argus/internal/oidc"
+	"github.com/code2z/argus/internal/auth"
+	"github.com/code2z/argus/internal/oidc"
 )
 
 const srvSecret = "test-client-secret-0123456789"

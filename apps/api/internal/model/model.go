@@ -37,10 +37,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/claudegate"
-	"github.com/sinaneysi/argus/internal/notify"
-	"github.com/sinaneysi/argus/internal/secret"
-	"github.com/sinaneysi/argus/internal/style"
+	"github.com/code2z/argus/internal/claudegate"
+	"github.com/code2z/argus/internal/notify"
+	"github.com/code2z/argus/internal/secret"
+	"github.com/code2z/argus/internal/style"
 )
 
 // Providers.

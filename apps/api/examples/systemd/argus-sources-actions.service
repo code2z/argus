@@ -4,7 +4,7 @@
 # the page. The settings-in path is the host side of the web app's mount; the user must be able to delete files there.
 [Unit]
 Description=Argus data sources catalogue: apply admin actions
-Documentation=https://github.com/sinaneysi/argus/blob/main/docs/architecture/adr/0017-data-sources.md
+Documentation=https://github.com/code2z/argus/blob/main/docs/architecture/adr/0017-data-sources.md
 After=network-online.target
 Wants=network-online.target
 

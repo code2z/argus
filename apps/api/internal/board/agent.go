@@ -43,8 +43,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/capability"
-	"github.com/sinaneysi/argus/internal/notify"
+	"github.com/code2z/argus/internal/capability"
+	"github.com/code2z/argus/internal/notify"
 )
 
 // AgentOptions turn the task agent on in the board sync (nil: its requests are refused as not handled).

@@ -11,8 +11,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sinaneysi/argus/internal/auth"
-	"github.com/sinaneysi/argus/internal/demo"
+	"github.com/code2z/argus/internal/auth"
+	"github.com/code2z/argus/internal/demo"
 )
 
 // catDemoDB puts the demo's ops.db (synthetic Northwind catalogue) where the app reads it.

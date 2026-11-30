@@ -5,8 +5,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/sinaneysi/argus/internal/config"
-	"github.com/sinaneysi/argus/internal/needs"
+	"github.com/code2z/argus/internal/config"
+	"github.com/code2z/argus/internal/needs"
 )
 
 // In the volume layout a gated API route whose source is missing answers 200 {"notConfigured"}; /api/v1/needs says

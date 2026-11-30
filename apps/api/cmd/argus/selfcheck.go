@@ -13,11 +13,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/config"
-	"github.com/sinaneysi/argus/internal/notify"
-	"github.com/sinaneysi/argus/internal/secret"
-	"github.com/sinaneysi/argus/internal/selfcheck"
-	"github.com/sinaneysi/argus/internal/worker"
+	"github.com/code2z/argus/internal/config"
+	"github.com/code2z/argus/internal/notify"
+	"github.com/code2z/argus/internal/secret"
+	"github.com/code2z/argus/internal/selfcheck"
+	"github.com/code2z/argus/internal/worker"
 )
 
 // selfcheckEvery is the self-check's interval.

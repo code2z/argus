@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 var qaDisp = map[string][2]string{"problem": {"Problem", "fail"}, "known": {"Known incident", "warn"},

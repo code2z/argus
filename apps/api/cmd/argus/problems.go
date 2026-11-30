@@ -11,9 +11,9 @@ import (
 	"io"
 	"path/filepath"
 
-	"github.com/sinaneysi/argus/internal/collect"
-	"github.com/sinaneysi/argus/internal/config"
-	"github.com/sinaneysi/argus/internal/problems"
+	"github.com/code2z/argus/internal/collect"
+	"github.com/code2z/argus/internal/config"
+	"github.com/code2z/argus/internal/problems"
 )
 
 const problemsHelp = `usage: argus problems tick [-file PATH]

@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 var rcaStatusKind = map[string]string{"merged": "ok", "open": "warn", "local": "warn", "closed": "fail"}

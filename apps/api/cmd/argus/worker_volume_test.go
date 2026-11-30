@@ -14,9 +14,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/config"
-	"github.com/sinaneysi/argus/internal/migrate"
-	"github.com/sinaneysi/argus/internal/worker"
+	"github.com/code2z/argus/internal/config"
+	"github.com/code2z/argus/internal/migrate"
+	"github.com/code2z/argus/internal/worker"
 
 	_ "modernc.org/sqlite"
 )

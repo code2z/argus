@@ -12,7 +12,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sinaneysi/argus/internal/auth"
+	"github.com/code2z/argus/internal/auth"
 )
 
 func rvTestItem(kind, id string, sev int, env string, due, at int64) *rvItem {

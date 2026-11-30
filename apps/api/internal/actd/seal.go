@@ -17,7 +17,7 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/sinaneysi/argus/internal/capability"
+	"github.com/code2z/argus/internal/capability"
 )
 
 // SealKeyPath is the private sealing key in the executor volume.

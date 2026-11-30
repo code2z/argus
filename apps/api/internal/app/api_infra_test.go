@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sinaneysi/argus/internal/auth"
+	"github.com/code2z/argus/internal/auth"
 )
 
 var v1InfraReads = []string{"/api/v1/inventory", "/api/v1/capacity", "/api/v1/certs", "/api/v1/hygiene", "/api/v1/checks", "/api/v1/backups", "/api/v1/backups/new"}

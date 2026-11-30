@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/capability"
+	"github.com/code2z/argus/internal/capability"
 
 	_ "modernc.org/sqlite"
 )

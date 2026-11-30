@@ -14,8 +14,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/incidents"
-	"github.com/sinaneysi/argus/internal/notify"
+	"github.com/code2z/argus/internal/incidents"
+	"github.com/code2z/argus/internal/notify"
 )
 
 // HostEnv maps host names (or addresses) that match Re to an environment (the guardrail "stage never reaches

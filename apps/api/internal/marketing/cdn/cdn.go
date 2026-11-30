@@ -17,7 +17,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/marketing/googlebot"
+	"github.com/code2z/argus/internal/marketing/googlebot"
 )
 
 const (

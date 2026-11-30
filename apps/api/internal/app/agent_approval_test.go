@@ -10,9 +10,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sinaneysi/argus/internal/approvalkey"
-	"github.com/sinaneysi/argus/internal/capability"
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/approvalkey"
+	"github.com/code2z/argus/internal/capability"
+	"github.com/code2z/argus/internal/py"
 )
 
 // ADR-0022 amendment 1: the api signs the approval (task key, plan version, plan hash, approver, time, sealed

@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sinaneysi/argus/internal/auth"
+	"github.com/code2z/argus/internal/auth"
 )
 
 func bearer(tok string) map[string]string { return map[string]string{"Authorization": "Bearer " + tok} }

@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/capability"
-	"github.com/sinaneysi/argus/internal/capability/gitlabtest"
+	"github.com/code2z/argus/internal/capability"
+	"github.com/code2z/argus/internal/capability/gitlabtest"
 )
 
 // glSecret is the synthetic value the no-leak test looks for everywhere actd writes.

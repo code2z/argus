@@ -12,9 +12,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/auth"
-	"github.com/sinaneysi/argus/internal/config"
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/auth"
+	"github.com/code2z/argus/internal/config"
+	"github.com/code2z/argus/internal/py"
 )
 
 // E is html.escape(s) (quote=True).

@@ -8,7 +8,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 // apiBodyLimit: a twin of a Go route may carry what the Go route carries (a new task is far over the API's default).

@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 // Python's \s in a str pattern is Unicode whitespace and \d any decimal digit; RE2's are ASCII. These classes

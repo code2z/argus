@@ -9,10 +9,10 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/sinaneysi/argus/internal/config"
-	"github.com/sinaneysi/argus/internal/py"
-	"github.com/sinaneysi/argus/internal/settingsapply"
-	"github.com/sinaneysi/argus/internal/style"
+	"github.com/code2z/argus/internal/config"
+	"github.com/code2z/argus/internal/py"
+	"github.com/code2z/argus/internal/settingsapply"
+	"github.com/code2z/argus/internal/style"
 )
 
 func styleRequestPath() string { return filepath.Join(SET_IN, settingsapply.StyleRequest) }

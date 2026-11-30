@@ -15,7 +15,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sinaneysi/argus/internal/py"
+	"github.com/code2z/argus/internal/py"
 )
 
 // TestParityWithPython compares this generator with the output of the original Python generator (demo/generate.py

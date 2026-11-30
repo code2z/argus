@@ -19,7 +19,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sinaneysi/argus/internal/secret"
+	"github.com/code2z/argus/internal/secret"
 )
 
 // jcFake answers the reads of a connection test the way the earlier job's fake Jira does.

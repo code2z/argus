@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/sinaneysi/argus/internal/config"
+	"github.com/code2z/argus/internal/config"
 )
 
 const configHelp = `usage: argus config check [-file PATH] [-q]
